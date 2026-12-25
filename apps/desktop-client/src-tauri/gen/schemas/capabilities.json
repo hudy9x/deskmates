@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Giao diện chỉ gọi được lệnh của app và nghe sự kiện","local":true,"windows":["main"],"permissions":["core:event:default","core:app:default","core:window:allow-start-dragging"]}}

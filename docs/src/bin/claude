@@ -1,0 +1,15 @@
+#!/usr/bin/env node
+// Claude giả cho ảnh hướng dẫn: gắn sẵn các bước theo tên việc, còn lại chạy như bản giả trong e2e/bin.
+import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const fake = join(dirname(fileURLToPath(import.meta.url)), '../../../e2e/bin/claude'), args = process.argv.slice(2);
+if (!args.includes('-p')) spawn(process.execPath, [fake, ...args], { stdio: 'inherit' }).on('exit', c => process.exit(c ?? 1));
+else {
+  const prompt = readFileSync(0, 'utf8'), hit = JSON.parse(readFileSync(join(process.env.FAKE_DIR, 'plays.json'), 'utf8')).find(p => prompt.includes(p.title));
+  const kid = spawn(process.execPath, [fake, ...args], { stdio: ['pipe', 'pipe', 'inherit'], env: { ...process.env, ...(hit?.cost && { FAKE_COST: JSON.stringify(hit.cost) }) } }); let rest = '';
+  kid.stdin.end([prompt, ...(hit?.steps ?? [])].join('\n'));
+  kid.stdout.on('data', d => { rest += d; const L = rest.split('\n'); rest = L.pop(); for (const l of L) { const o = JSON.parse(l); if (o.type === 'result' && hit) o.result = hit.result; process.stdout.write(JSON.stringify(o) + '\n'); } });
+  kid.on('close', c => process.exit(c ?? 1));
+}

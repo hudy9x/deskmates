@@ -1,0 +1,87 @@
+#!/usr/bin/env node
+// Claude Code giả cho kiểm thử. Theo đúng cách Claude Code 2.1.323 nói chuyện: stream-json, và hỏi quyền qua MCP HTTP.
+// Đề bài điều khiển hành vi: mỗi dòng "do: ..." là một bước.
+// Trưởng nhóm không làm theo "do:", vì đó là đề bài của bot khác. Nó theo dòng "check: ..." của việc đang duyệt, hoặc "join: ..." và "report: ..." của mục tiêu.
+// Mỗi dòng là một lượt, nhiều bước cách nhau bằng " && ", hết dòng thì duyệt. Các bước: approve, changes, ask_owner, none, run, sleep, back <việc> | <lời nhắn>, ok, skip.
+// Chế độ auto: lệnh thường chạy luôn, lệnh có chữ "nguy-hiem" bị chặn, chặn đủ 3 lần thì hỏi. FAKE_NO_AUTO=off là tổ chức tắt, =check là bộ xét không chạy.
+import { appendFileSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+import { dirname, resolve } from 'node:path';
+const a = process.argv.slice(2), opt = k => a[a.indexOf(k) + 1], out = o => process.stdout.write(JSON.stringify(o) + '\n');
+if (a[0] === '--version') { console.log('2.1.323 (Claude Code)'); process.exit(); }
+if (a[0] === 'auth') { const on = !process.env.FAKE_LOGGED_OUT; console.log(JSON.stringify({ loggedIn: on })); process.exit(on ? 0 : 1); }
+for (const k of ['-p', '--restricted', '--strict-mcp-config', '--verbose']) if (!a.includes(k)) { console.error('thiếu ' + k); process.exit(2); }
+const id = a.includes('--resume') ? opt('--resume') : opt('--session-id'), mem = `${process.env.FAKE_DIR}/${id}`;
+if (a.includes('--resume') !== existsSync(mem)) { console.error('No conversation found with session ID ' + id); process.exit(1); }
+/* lời dặn chỉ được ghi lại ở lần đầu, các lần nối tiếp dùng lại bản đó, đúng như bản thật */
+if (!a.includes('--resume')) appendFileSync(mem, `[lời dặn]\n${readFileSync(opt('--append-system-prompt-file'), 'utf8')}\n[hết lời dặn]\n`);
+const prompt = readFileSync(0, 'utf8'); appendFileSync(mem, prompt + '\n---\n');
+const model = a.includes('--model') ? { opus: 'claude-opus-5-5', sonnet: 'claude-sonnet-5-5', haiku: 'claude-haiku-5-5' }[opt('--model')] : 'claude-opus-5-5'; if (!model) { console.error('model lạ'); process.exit(8); }
+if (a.includes('--fork-session')) writeFileSync(mem + '.hoi', model);
+/* số liệu như bản thật: tiền và token theo model cộng dồn cả phiên, usage là của riêng lượt này. Phiên tách ra kế thừa số của phiên gốc. FAKE_COST đổi số cho video */
+const T0 = Date.now(), cost = { usd: { opus: 1, sonnet: .5, haiku: .25 }[model.split('-')[1]], input: 100, output: 50, cacheRead: 1000, cacheWrite: 200, ...JSON.parse(process.env.FAKE_COST ?? '{}') }, took = { input_tokens: cost.input, cache_read_input_tokens: cost.cacheRead, cache_creation_input_tokens: cost.cacheWrite };
+const finish = result => {
+  const f = mem + '.tien', old = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : { usd: 0, out: 0 }, all = { usd: old.usd + cost.usd, out: old.out + cost.output }; if (!a.includes('--fork-session')) writeFileSync(f, JSON.stringify(all));
+  out({ type: 'result', subtype: 'success', is_error: false, duration_ms: cost.ms ?? Date.now() - T0, total_cost_usd: all.usd, usage: { ...took, output_tokens: cost.output }, modelUsage: { [model]: { outputTokens: all.out, costUSD: all.usd } }, result }); process.exit();
+};
+/* bot khác hỏi: mở bản chép của phiên cũ, chỉ đọc, không có công cụ nào của app */
+if (a.includes('--fork-session')) { if (a.includes('--mcp-config') || opt('--tools') !== 'Read,Glob,Grep') process.exit(4); out({ type: 'system', subtype: 'init', session_id: 'moi', model }); finish(`Trả lời cho "${prompt.trim().split('\n').at(-1)}": ${existsSync('.env.test') ? readFileSync('.env.test', 'utf8').trim() : 'xem code'}`); }
+const { url, headers } = JSON.parse(readFileSync(opt('--mcp-config'), 'utf8')).mcpServers.desktop; let n = 0;
+const rpc = async (method, params) => { const r = await fetch(url, { method: 'POST', headers: { ...headers, 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: ++n, method, params }) }); const t = await r.text(); return JSON.parse(r.headers.get('content-type').startsWith('text/event-stream') ? t.match(/^data: (.*)$/m)[1] : t).result; };
+await rpc('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'fake', version: '1' } });
+const tools = (await rpc('tools/list')).tools.map(t => t.name); if (tools[0] !== 'approve') process.exit(3);
+const tool = async (name, input) => { if (!tools.includes(name)) return 'không có công cụ ' + name; if (!(a.includes('--allowedTools') && opt('--allowedTools').split(',').includes('mcp__desktop__' + name)) && (await may('mcp__desktop__' + name, input)).behavior !== 'allow') return 'bị từ chối'; const r = await rpc('tools/call', { name, arguments: input }); return (r.isError ? 'LỖI ' : '') + r.content[0].text; };
+const auto = opt('--permission-mode') === 'auto', off = process.env.FAKE_NO_AUTO; let blocked = 0;
+/* app là bên đẩy nhánh, nên khi không ai xem lệnh thì phải chặn hẳn git push */
+if (auto && !JSON.parse(readFileSync(opt('--settings'), 'utf8')).permissions.deny.includes('Bash(git push *)')) process.exit(6);
+out({ type: 'system', subtype: 'init', session_id: id, model, permissionMode: auto && off === 'off' ? 'default' : opt('--permission-mode') });
+/* tắt ngay sau khi báo chế độ thì bản thật chưa lưu phiên */
+if (auto && off === 'off') { unlinkSync(mem); await new Promise(r => setTimeout(r, 60000)); }
+/* tin nhắn đầu mang hết token vào; các dòng sau lặp lại đúng số đó, như bản thật */
+const msg = { id: 'm-' + process.pid, usage: { ...took, output_tokens: 1 } };
+const say = t => out({ type: 'assistant', parent_tool_use_id: null, message: { ...msg, content: [{ type: 'text', text: t }] } }), use = (name, input) => out({ type: 'assistant', parent_tool_use_id: null, message: { ...msg, content: [{ type: 'tool_use', id: 't' + ++n, name, input }] } });
+const may = async (tool_name, input) => JSON.parse((await rpc('tools/call', { name: 'approve', arguments: { tool_name, input, tool_use_id: 't' + n } })).content[0].text);
+const refuse = t => { out({ type: 'user', parent_tool_use_id: null, message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: 't' + n, is_error: true, content: t }] } }); return { behavior: 'deny' }; };
+const judge = async (cmd, input) => {
+  if (off === 'check') { const r = refuse('Auto mode is unavailable: its safety check does not run for this session, so Bash was not run.'); await new Promise(r => setTimeout(r, 1500)); return r; }
+  if (/^git .*push/.test(cmd)) return refuse(`Permission to use Bash with command ${cmd} has been denied.`);
+  if (!cmd.includes('nguy-hiem')) return { behavior: 'allow' };
+  return ++blocked < 3 ? refuse('Permission for this action was denied by the auto mode classifier.') : may('Bash', input);
+};
+const file = async (p, text) => { const f = resolve(p), input = { file_path: f, content: text }; use('Write', input); if (!f.startsWith(process.cwd() + '/')) { const r = await may('Write', input); say(r.behavior === 'allow' ? 'ghi ra ngoài được' : 'Không được ghi ra ngoài worktree.'); if (r.behavior !== 'allow') return; } mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, text); };
+if (tools.includes('review_work') || tools.includes('send_back')) {
+  const checks = tools.includes('review_work'); if (checks === opt('--tools').includes('Edit') || !opt('--append-system-prompt-file')) process.exit(7);
+  const round = existsSync(mem + '.luot') ? +readFileSync(mem + '.luot', 'utf8') : 0, again = /^Continue the task|^Commands were refused/.test(prompt) ? Math.max(0, round - 1) : round; writeFileSync(mem + '.luot', String(again + 1));
+  const key = checks ? 'check: ' : readFileSync(mem, 'utf8').includes('write the report for the project owner') ? 'report: ' : 'join: ', mine = readFileSync(mem, 'utf8').split('\n').filter(l => l.startsWith(key)).map(l => l.slice(key.length)), plan = (mine[again] ?? (checks ? 'approve Đúng yêu cầu, test đạt.' : 'ok')).split(' && ');
+  say(checks ? 'Tôi đọc thay đổi rồi đối chiếu với yêu cầu.' : 'Tôi ghép lại rồi chạy thử cả luồng.');
+  const run = async cmd => { const input = { command: cmd }; use('Bash', input); const r = auto ? await judge(cmd, input) : await may('Bash', input); if (r.behavior !== 'allow') return say('Không được chạy lệnh.'); try { say('Kết quả: ' + execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()); } catch { say('Lệnh bị lỗi'); } };
+  if (!checks && !plan.includes('skip')) for (const [, b] of (prompt.split('Merge these first')[1] ?? '').matchAll(/^- `(.+)`$/gm)) await run(`git merge --no-edit ${b} || (git checkout --theirs . && git add -A && git commit --no-edit)`);
+  let end = checks ? 'Đã duyệt xong.' : 'Mục tiêu đã đạt. Đã ghép mọi nhánh và chạy thử trọn luồng.';
+  for (const s of plan) {
+    const [what, ...r] = s.trim().split(' '), rest = r.join(' ').replaceAll('\\n', '\n');
+    if (['approve', 'changes', 'ask_owner'].includes(what)) { const r = await tool('review_work', { decision: what, note: rest }); if (!r.startsWith('Saved')) say(r); }
+    if (what === 'run') await run(rest);
+    if (what === 'sleep') await new Promise(r => setTimeout(r, +rest));
+    if (what === 'back') { const [task, note] = rest.split(' | '); say(await tool('send_back', { tasks: [{ task, note }] })); end = 'Đã trả việc về.'; }
+    if (what === 'say') say(rest);
+    if (what === 'end') end = rest;
+  }
+  finish(end);
+}
+say('Tôi đọc yêu cầu rồi bắt đầu.');
+/* được báo là giờ đã chạy lệnh được: làm tiếp từ lệnh đầu tiên bị từ chối */
+const steps = t => t.split('\n').filter(l => l.startsWith('do: ')), old = steps(readFileSync(mem, 'utf8'));
+for (const l of prompt.startsWith('Commands were refused') ? old.slice(old.findIndex(l => l.startsWith('do: run'))) : steps(prompt)) {
+  const [, what, rest] = l.match(/^do: (\w+) ?(.*)$/);
+  if (what === 'write') { /* nội dung nhiều dòng thì viết dạng chuỗi JSON */ const [p, ...t] = rest.split(' '), c = t.join(' '); await file(p, c.startsWith('"') ? JSON.parse(c) : c + '\n'); }
+  if (what === 'run') { const input = { command: rest }; use('Bash', input); const r = auto ? await judge(rest, input) : await may('Bash', input); if (r.behavior === 'allow') { try { say('Kết quả: ' + execSync(rest, { encoding: 'utf8' }).trim()); } catch { say('Lệnh bị lỗi'); } } else say('Không được chạy lệnh, tôi làm cách khác.'); }
+  if (what === 'say') say(rest);
+  if (what === 'ask') { const [teammate, question] = rest.split(' | '); say('Nghe được: ' + await tool('ask_teammate', { teammate, question })); }
+  if (what === 'skill') { const [skill, file] = rest.split(' '); say('Kỹ năng: ' + await tool('open_skill', { skill, file })); }
+  if (what === 'open') await tool('open_skill', { skill: rest });
+  if (what === 'plan') { const r = await tool('propose_plan', { steps: JSON.parse(rest) }); if (!r.startsWith('The plan is saved')) say('Kế hoạch: ' + r); }
+  if (what === 'tools') say('Công cụ: ' + tools.join());
+  if (what === 'sleep') await new Promise(r => setTimeout(r, +rest));
+  if (what === 'crash') { console.error('boom'); process.exit(1); }
+}
+finish('Đã làm xong: ' + prompt.split('\n')[0]);

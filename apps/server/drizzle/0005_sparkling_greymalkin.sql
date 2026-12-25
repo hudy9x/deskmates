@@ -1,0 +1,1 @@
+ALTER TABLE `bots` ADD `skills` text DEFAULT '[]' NOT NULL;

@@ -1,0 +1,22 @@
+{
+  "name": "virtual-office",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "packageManager": "pnpm@10.25.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @vo/server --filter @vo/web dev",
+    "dev:desktop": "pnpm --filter @vo/desktop-client tauri dev",
+    "build": "pnpm --filter @vo/web build",
+    "start": "pnpm --filter @vo/server start",
+    "reset-password": "pnpm --filter @vo/server reset-password",
+    "build:desktop": "pnpm --filter @vo/desktop-client tauri build && node apps/desktop-client/publish.mjs",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "node e2e/run.mjs && node e2e/team.mjs && node e2e/auto.mjs && node e2e/lead.mjs && node e2e/skill.mjs && node e2e/report.mjs",
+    "test:real": "node e2e/real.mjs",
+    "test:real:lead": "node e2e/real-lead.mjs",
+    "demo": "node e2e/demo.mjs",
+    "test:rust": "cargo test --manifest-path apps/desktop-client/src-tauri/Cargo.toml"
+  }
+}

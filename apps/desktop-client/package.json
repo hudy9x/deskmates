@@ -1,0 +1,4 @@
+{ "name": "@vo/desktop-client", "private": true, "type": "module", "version": "0.1.0",
+  "scripts": { "dev": "vite", "build": "vite build", "typecheck": "tsc -p .", "tauri": "tauri" },
+  "dependencies": { "@tauri-apps/api": "~2.12.0", "@vo/shared": "workspace:*", "@vo/ui": "workspace:*", "react": "^19.3.1", "react-dom": "^19.3.1", "zustand": "^5.1.1" },
+  "devDependencies": { "@tauri-apps/cli": "^2.13.1", "@types/react": "^19", "@types/react-dom": "^19", "@vitejs/plugin-react": "*", "typescript": "^7.1.2", "vite": "^8.4.6" } }

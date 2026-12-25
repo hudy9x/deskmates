@@ -1,0 +1,1 @@
+ALTER TABLE `tasks` ADD `docs` text DEFAULT '[]' NOT NULL;

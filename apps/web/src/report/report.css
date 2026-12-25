@@ -1,0 +1,17 @@
+/* Trang này còn được chép nguyên vào file HTML tải về, nên mọi kiểu riêng của nó nằm ở đây. Màu đã kiểm tra cho người mù màu, thứ tự không đổi. */
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;--s0:#8b919d}
+:root[data-theme=dark]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--s0:#7d838f}
+.rpt{width:760px;max-width:100%;margin:0 auto;padding:12px 0 40px;display:flex;flex-direction:column;gap:32px}
+.rpt header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}.rpt h3{font-size:17px;margin-bottom:10px}
+.rpt .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.rpt .tl div{padding:16px 18px;border-radius:20px;background:var(--card);box-shadow:var(--sh1)}.rpt .tl dt{font-size:13px;color:var(--muted)}.rpt .tl dd{margin-top:4px;font-size:24px;font-weight:650;letter-spacing:-.02em;white-space:nowrap}.rpt .tl div:nth-child(3) dd{font-size:21px;line-height:35px}
+.rpt .wn{margin:0}.rpt .wn p{margin-top:2px}
+.rpt .tb{overflow-x:auto}.rpt table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.rpt th,.rpt td{padding:11px 0 11px 16px;text-align:right;font-weight:400;white-space:nowrap;border-top:1px solid var(--line);vertical-align:top}.rpt thead th{border:0;padding-top:0;font-size:13px;color:var(--muted)}.rpt tr>:first-child{text-align:left;padding-left:0;font-weight:550;white-space:normal;min-width:120px}.rpt thead tr>:first-child{font-weight:400}.rpt td b{font-weight:600}
+.rpt small{display:block;font-size:13px;color:var(--muted)}.rpt .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:9px;background:var(--c)}
+.rpt .lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px;font-size:14px;color:var(--muted)}.rpt .lg .sw{margin-right:7px}
+.rpt .bars{display:grid;gap:18px}.rpt .bars p{display:flex;justify-content:space-between;gap:16px;font-weight:550;overflow-wrap:anywhere}.rpt .bars p>:last-child{flex:none;font-variant-numeric:tabular-nums}.rpt .bars a{color:inherit;text-decoration:none}.rpt .bars a:hover{color:var(--pri-t);text-decoration:underline}
+.rpt .bar2{display:flex;gap:2px;height:16px;margin:7px 0 5px;min-width:4px}.rpt .bar2 i{position:relative;flex:1 1 0;min-width:2px;background:var(--c)}.rpt .bar2 i:last-child{border-radius:0 4px 4px 0}.rpt .bar2 i:hover,.rpt .bar2 i:focus{filter:brightness(1.12)}
+.rpt .bar2 i:hover::after,.rpt .bar2 i:focus::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 7px);z-index:2;padding:6px 11px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:550;white-space:nowrap;pointer-events:none}
+.rpt details{margin-top:16px}.rpt summary{cursor:pointer;color:var(--pri-t);font-weight:550;font-size:14px;margin-bottom:10px}
+.rpt .how{color:var(--muted);font-size:14px;display:grid;gap:6px}.rpt .how h3{margin:0;color:var(--ink);font-size:15px}
+@media(max-width:760px){.rpt .tl{grid-template-columns:repeat(2,1fr)}}
+@media print{.rpt .tl div{box-shadow:none;border:1px solid var(--line)}.rpt .sw,.rpt .bar2 i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

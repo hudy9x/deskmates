@@ -1,0 +1,3 @@
+#!/bin/sh
+# npm giả cho ảnh hướng dẫn
+echo "4 test đều đạt"

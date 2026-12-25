@@ -1,0 +1,4 @@
+{ "name": "@vo/server", "private": true, "type": "module", "version": "0.1.0",
+  "scripts": { "dev": "node --watch --env-file-if-exists=.env src/index.ts", "start": "NODE_ENV=production node --env-file-if-exists=.env src/index.ts", "reset-password": "node --env-file-if-exists=.env src/reset-password.ts", "typecheck": "tsc -p .", "test": "vitest run", "db:generate": "drizzle-kit generate" },
+  "dependencies": { "@hono/node-server": "^2.1.6", "@vo/shared": "workspace:*", "better-auth": "^1.7.32", "better-sqlite3": "^13.2.0", "drizzle-orm": "^0.45.4", "hono": "^5.0.5", "ws": "^8.23.4", "zod": "^4.6.7" },
+  "devDependencies": { "@types/better-sqlite3": "*", "@types/node": "^24", "@types/ws": "^8", "drizzle-kit": "^0.31.4", "typescript": "^7.1.2", "vitest": "^5.1.2" } }

@@ -1,0 +1,3 @@
+{ "name": "@vo/office3d", "private": true, "type": "module", "version": "0.1.0",
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "dependencies": { "three": "0.188.0" } }
