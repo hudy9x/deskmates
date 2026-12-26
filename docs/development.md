@@ -116,7 +116,7 @@ Lệnh đầu chụp lại ảnh từ phần mềm đang chạy, cần Google Ch
 
 ## Video demo
 
-Xong mỗi chức năng thì quay một video vào `docs/`. Video chỉ nằm trên máy, không đưa vào Git (`.gitignore` bỏ qua `*.mp4`). Quay với bot giả nên không tốn lượt Claude, còn web, server và app là thật.
+Xong mỗi chức năng thì quay một video vào `docs/`. Video chỉ nằm trên máy, không đưa vào Git (`.gitignore` bỏ qua `*.mp4`). Tên có số thứ tự theo thời gian quay, số lớn nhất là mới nhất. Phần quay tự đánh số; quay lại một video thì nó lấy số mới và bản cũ bị xoá, nên sửa luôn chỗ tài liệu nhắc tên cũ. Quay với bot giả nên không tốn lượt Claude, còn web, server và app là thật.
 
 ```bash
 node e2e/video/leader.mjs
@@ -130,7 +130,7 @@ Kịch bản đi từ server trống, như `start.mjs`, thì truyền `fresh: tr
 
 - `stage.mjs <thư mục>` mở phòng quay: server riêng, một máy member dùng Claude thật, repo GitHub thật. Dữ liệu nằm trong thư mục đó nên tắt đi mở lại vẫn còn. Đặt thư mục ở ngoài repo này, nếu không bot sẽ đọc nhầm `CLAUDE.md` của Virtual Office.
 - `do.mjs '<lệnh>'` điều khiển: bấm, ghi phụ đề, chờ bot. `rec.set('live')` quay liền mạch, `rec.set('fast', 12)` ép cả đoạn chờ bot còn 12 giây.
-- `costs.mjs <thư mục>` tính chi phí theo từng phần, từng bot. `cut.mjs <thư mục> <tên>.mp4` dựng video vào `docs/`.
+- `costs.mjs <thư mục>` tính chi phí theo từng phần, từng bot. `cut.mjs <thư mục> <tên>.mp4` dựng video vào `docs/`, tự thêm số thứ tự.
 
 Thêm `SNAP=<thư mục>` thì không quay, chỉ chụp các màn có `snap(...)` ở nền sáng và tối, để xem giao diện.
 

@@ -1,12 +1,12 @@
 // Quay video demo: web bên trái, app của member bên phải, phụ đề ở trên. Chạy với bot giả nên không tốn lượt Claude.
 // Kịch bản nằm ở file riêng, ví dụ leader.mjs. Cần Chrome, ffmpeg, "pnpm build" và bridge đã build.
-//   node e2e/video/leader.mjs              ra docs/leader-demo.mp4
+//   node e2e/video/leader.mjs              ra docs/NN-leader-demo.mp4, NN là số lớn nhất: video mới quay đứng cuối
 //   SNAP=/tmp/x node e2e/video/leader.mjs   không quay, chỉ chụp vài màn ở nền sáng và tối để xem giao diện
 import { execFileSync, spawn } from 'node:child_process';
-import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { until, world } from '../lib.mjs';
 
@@ -90,8 +90,16 @@ export async function studio({ out, port = 18860, project, repos = [], people, p
   };
 }
 
+/** Tên video có số thứ tự theo thời gian quay. Quay lại một video thì nó thành mới nhất, nên lấy số mới và bỏ bản cũ. */
+export function numbered(out) {
+  const dir = dirname(out), name = basename(out).replace(/^\d+-/, ''), all = readdirSync(dir).flatMap(f => { const m = f.match(/^(\d+)-(.+\.mp4)$/); return m ? [{ f, n: +m[1], name: m[2] }] : []; });
+  const top = Math.max(0, ...all.map(v => v.n)), same = all.filter(v => v.name === name), n = same.find(v => v.n === top)?.n ?? top + 1, to = `${String(n).padStart(2, '0')}-${name}`;
+  return { out: join(dir, to), old: same.filter(v => v.f !== to).map(v => join(dir, v.f)) };
+}
+
 /** Bơm từng hình vào ffmpeg theo cùng một đồng hồ, 30 hình mỗi giây. */
-export async function compose({ tmp, steps, tabs, people, intro, outro, out }) {
+export async function compose({ tmp, steps, tabs, people, intro, outro, out: want }) {
+  const { out, old } = numbered(want);
   const S = steps.slice(0, -1), t0 = S[0].t, t1 = steps.at(-1).t, len = t1 - t0, total = IN + len + OUTRO, N = Math.round(total * FPS), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
   const hole = ([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="20" fill="#000"/>`, ring = ([x, y, w, h], on) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="20" fill="none" stroke="${on ? '#3b82f6' : '#c9ced8'}" stroke-width="${on ? 5 : 1.5}"/>`;
   const css = `<style>*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;position:relative;font-family:-apple-system,"SF Pro Display",sans-serif;color:#14161a;overflow:hidden}svg{position:absolute;inset:0}h1{position:absolute;left:40px;top:28px;font-size:44px;font-weight:700;letter-spacing:-.02em}p{position:absolute;left:40px;top:88px;font-size:25px;color:#59606c}.l{position:absolute;top:142px;font-size:19px;font-weight:600;color:#59606c}.c{position:absolute;inset:0;background:#eef0f4;display:grid;place-content:center;text-align:center}.c h1,.c p{position:static}.c h1{font-size:76px;margin-bottom:22px}.c p{font-size:32px;line-height:1.5}</style>`;
@@ -104,5 +112,5 @@ export async function compose({ tmp, steps, tabs, people, intro, outro, out }) {
   const on = k => S.map((s, i) => [s, i]).filter(([s]) => s.right === k).map(([s, i]) => `between(t,${(i ? s.t - t0 + IN : 0).toFixed(3)},${((S[i + 1]?.t ?? t1 + OUTRO) - t0 + IN - .001).toFixed(3)})`).join('+'), keys = people.map(p => p.key).filter(k => on(k)), pipe = (n, codec) => ['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', codec, '-i', `pipe:${n}`];
   const lays = keys.map((k, i) => `[v${i}][${i + 1}:v]overlay=${A[0]}:${A[1]}:enable='${on(k)}'[v${i + 1}];`).join(''), all = ['web', ...keys];
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', ...all.flatMap((_, i) => pipe(i + 3, 'mjpeg')), ...pipe(all.length + 3, 'png'), '-filter_complex', `color=c=0xe9ecf1:s=1920x1080:r=${FPS}:d=${total.toFixed(2)}[b];[${all.length}:v]format=rgba[c];[b][0:v]overlay=${W[0]}:${W[1]}[v0];${lays}[v${keys.length}][c]overlay=0:0,fade=in:0:12,fade=out:st=${(total - .5).toFixed(2)}:d=0.5,format=yuv420p[v]`, '-map', '[v]', '-t', total.toFixed(2), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-movflags', '+faststart', out], { stdio: ['ignore', 'inherit', 'inherit', ...Array(all.length + 1).fill('pipe')] });
-  for (const s of ff.stdio.slice(3)) s.on('error', () => {}); void Promise.all([...all.map(marks), caps].map((L, i) => feed(L, ff.stdio[i + 3]))); const bad = await new Promise(r => ff.on('exit', r)); if (bad) throw new Error('ffmpeg ' + bad); console.log(`${out}, dài ${total.toFixed(0)} giây`);
+  for (const s of ff.stdio.slice(3)) s.on('error', () => {}); void Promise.all([...all.map(marks), caps].map((L, i) => feed(L, ff.stdio[i + 3]))); const bad = await new Promise(r => ff.on('exit', r)); if (bad) throw new Error('ffmpeg ' + bad); for (const f of old) rmSync(f, { force: true }); console.log(`${out}, dài ${total.toFixed(0)} giây`);
 }

@@ -48,7 +48,7 @@ pnpm typecheck && pnpm test
 pnpm test:rust
 pnpm test:e2e         # cần build bridge trước
 cargo build --example bridge --manifest-path apps/desktop-client/src-tauri/Cargo.toml
-node e2e/video/leader.mjs   # quay video demo với bot giả, ra docs/leader-demo.mp4 (mỗi chức năng một kịch bản)
+node e2e/video/leader.mjs   # quay video demo với bot giả, ra docs/NN-leader-demo.mp4 (mỗi chức năng một kịch bản)
 ```
 
 `pnpm test:real` và `pnpm test:real:lead` dùng Claude thật và tốn lượt của người dùng: hỏi trước khi chạy.
