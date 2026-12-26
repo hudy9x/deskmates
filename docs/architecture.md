@@ -218,7 +218,8 @@ Lệnh nằm ở `src-tauri/src/claude.rs`. Những điểm quan trọng:
 - `--session-id` cho lần đầu, `--resume` cho lần sau.
 - `--model opus|sonnet|haiku` khi member đã chọn model cho bot, kể cả lúc bot trả lời bot khác. Không chọn thì không truyền, Claude Code dùng model mặc định. Lựa chọn nằm ở `models` trong `config.json` của app, không gửi lên server. Đổi model thì lần chạy sau dùng ngay. Nhật ký ghi model lấy từ dòng `init` của Claude Code, nên đó là model đã chạy thật.
 - Bot chia việc và bot đang trả lời chỉ có `Read`, `Glob`, `Grep`. Trưởng nhóm lúc duyệt có thêm `Bash`, để chạy test. Các công cụ `propose_plan`, `ask_teammate`, `review_work`, `send_back`, `open_skill` nằm trong cùng MCP server với câu hỏi quyền, và không cần hỏi member.
-- Cần Claude Code từ 2.1.248, vì bản cũ hơn hiểu câu trả lời cho phép theo cách khác.
+- Cần Claude Code từ 2.1.248, vì bản cũ hơn hiểu câu trả lời cho phép theo cách khác. Dùng đầy đủ thì cần từ 2.1.345 (xem `decisions.md`).
+- App xem phiên bản lúc mở, mỗi phút, và trước mỗi lần bot chạy hay trả lời (`claude::lacking`, `Core::ready`). Dưới 2.1.248 thì chặn, bot tự làm cũng đứng chờ. Dưới 2.1.345 thì vẫn chạy. Cả hai, và trường hợp không chạy được `claude`, đều có lời nhắc ở đầu màn chính. Cập nhật xong lời nhắc tự tắt.
 - Mô tả và quy trình dự án chỉ được đưa lại khi nội dung đổi (`brief_sent`).
 
 ### Rule và skill của repo

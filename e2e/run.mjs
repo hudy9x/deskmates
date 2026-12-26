@@ -95,6 +95,11 @@ try {
   await bad(w.web('DELETE', `/projects/${A}/bots/${bot}`), /chưa xong/); for (const t of (await w.state()).tasks.filter(t => t.projectId === A && !['done', 'cancelled'].includes(t.status))) await w.web('POST', `/tasks/${t.id}/cancel`);
   await w.web('DELETE', `/projects/${A}/bots/${bot}`); await bad(w.web('DELETE', `/projects/${B}/bots/${bot}`), /chưa xong/); await until('chỉ còn dự án B', async () => (await c.view()).projects.map(p => p.id).join() === B); ok('hai dự án, quy trình riêng');
 
+  /* Claude Code cũ thì app chặn và nói rõ, thiếu chức năng thì chỉ nhắc, cập nhật xong tự hết */
+  const ver = join(w.dir, 'fake/version'), cv = await giveB('Bản cũ', 'do: write cu.txt 1'); writeFileSync(ver, '2.1.100'); await bad(c.call('start', { id: cv }), /cần cập nhật/); assert.deepEqual((await c.view()).cli, { state: 'old', now: '2.1.100' }); assert.equal((await c.task(cv)).status, 'new');
+  writeFileSync(ver, '2.1.300'); await c.call('start', { id: cv }); await is(cv, 'review'); assert.deepEqual((await c.view()).cli, { state: 'partial', now: '2.1.300' });
+  writeFileSync(ver, '2.1.345'); await redo('do: write hoa4.tsx 1'); assert.equal((await c.view()).cli, null); ok('nhắc cập nhật Claude Code');
+
   /* web khác phiên bản: app phải nói rõ, không đứng im */
   const odd = createServer((q, s) => { s.setHeader('content-type', 'application/json'); s.end(JSON.stringify(q.url === '/api/join' ? { token: 't', memberId: 'm', name: 'Cam' } : { type: 'state', member: 'dạng khác' })); }); await new Promise(r => odd.listen(18809, r));
   const c2 = await w.client('cam', 18802); await c2.call('join', { server: 'localhost:18809', code: 'AAAA-AAAA', name: 'Cam' }); v = await c2.view(); assert.ok(v.linked && v.outdated && !v.online); odd.close(); odd.closeAllConnections(); ok('báo khi app và web khác phiên bản');

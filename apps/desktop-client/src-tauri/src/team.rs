@@ -161,6 +161,7 @@ impl Core {
             Some(t) if t.is_empty() => return Err("Hãy viết câu trả lời".into()),
             Some(t) => t,
             None => {
+                self.ready().await?;
                 let j = self.read(|c| c.jobs.get(&task).cloned()).filter(|j| j.started).ok_or("Bot không còn nhớ việc này trên máy. Bạn hãy tự trả lời.")?;
                 { let mut l = self.live.lock().unwrap(); if l.runs.contains_key(id) { return Err("Bot đang trả lời câu này".into()); } l.runs.insert(id.into(), Run::default()); }
                 self.changed();

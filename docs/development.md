@@ -63,7 +63,7 @@ Mọi thứ nằm trong thư mục tạm và bị xoá khi tắt bằng Ctrl+C. 
 
 Việc của trưởng nhóm không có người viết đề bài, nên bản giả tìm dòng `check:`, `join:` hoặc `report:` trong tên và mô tả mà nó nhận được. Nhiều bước nối bằng ` && `: `approve <câu>`, `changes <câu>`, `ask_owner <câu>`, `back <việc> | <lời nhắn>`, `run <lệnh>`, `sleep <ms>`. Nhiều dòng `check:` thì mỗi lần duyệt dùng một dòng.
 
-Ở chế độ `auto`, lệnh có chữ `nguy-hiem` bị chặn, chặn đủ 3 lần thì hỏi. Biến `FAKE_NO_AUTO=off` giả làm tổ chức tắt chế độ này, `FAKE_NO_AUTO=check` giả làm bộ xét không chạy.
+Ở chế độ `auto`, lệnh có chữ `nguy-hiem` bị chặn, chặn đủ 3 lần thì hỏi. Bản giả báo phiên bản 2.1.345, muốn giả bản khác thì ghi số vào file `version` trong `FAKE_DIR`. Biến `FAKE_NO_AUTO=off` giả làm tổ chức tắt chế độ này, `FAKE_NO_AUTO=check` giả làm bộ xét không chạy.
 
 Bản giả báo số liệu như bản thật: mỗi lượt Opus $1, Sonnet $0,5, Haiku $0,25, tiền cộng dồn cả phiên. Trong kịch bản video, thêm `cost` vào một mục của `plays` để đổi số.
 
@@ -122,7 +122,7 @@ Xong mỗi chức năng thì quay một video vào `docs/`. Video chỉ nằm tr
 node e2e/video/leader.mjs
 ```
 
-Cần Google Chrome, `ffmpeg`, `pnpm build` và bridge đã build. Video mới thì viết một kịch bản cạnh `leader.mjs`, `skills.mjs`, `models.mjs`, `report.mjs` và `projects.mjs`: phụ đề (`cap`), bấm gì (`web.click`, `app.<member>.click`), bot giả làm gì (`plays`). Phần quay và ghép nằm ở `studio.mjs`.
+Cần Google Chrome, `ffmpeg`, `pnpm build` và bridge đã build. Video mới thì viết một kịch bản cạnh `leader.mjs`, `skills.mjs`, `models.mjs`, `report.mjs`, `projects.mjs` và `cli.mjs`: phụ đề (`cap`), bấm gì (`web.click`, `app.<member>.click`), bot giả làm gì (`plays`). Phần quay và ghép nằm ở `studio.mjs`.
 
 Kịch bản đi từ server trống, như `start.mjs`, thì truyền `fresh: true`: kịch bản tự đăng ký, tạo dự án và kết nối app. Ngoài `click` và `type` còn có `key`, `paste`, `scroll`.
 

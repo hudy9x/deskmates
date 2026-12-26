@@ -10,7 +10,7 @@ struct Ask { id: String, task: String, install: bool, tool: String, text: String
 #[derive(Default)]
 pub struct Run { pid: u32, stop: bool, /** Claude Code đang tự xét lệnh ở lần chạy này. */ auto: bool }
 #[derive(Default)]
-pub struct Live { /** Số của bản trạng thái mới nhất đã nhận. */ pub rev: i64, online: bool, notice: Option<String>, asks: Vec<Ask>, /** Việc đang chạy, và câu hỏi bot đang trả lời. */ pub runs: HashMap<String, Run>, allowed: HashSet<(String, String)>, hidden: Vec<String>, login: bool, outdated: bool, /** Bot khác hỏi bot trên máy này. */ pub questions: Vec<Question>, /** Bot trên máy này đang chờ bot khác trả lời. */ pub waits: Vec<Wait>, /** Việc và câu hỏi đã tự làm rồi, xem auto.rs. */ pub tried: HashSet<(String, i64)>, /** Claude Code trên máy này không tự xét lệnh được, nên quay về hỏi member. */ pub unchecked: bool }
+pub struct Live { /** Số của bản trạng thái mới nhất đã nhận. */ pub rev: i64, online: bool, notice: Option<String>, asks: Vec<Ask>, /** Việc đang chạy, và câu hỏi bot đang trả lời. */ pub runs: HashMap<String, Run>, allowed: HashSet<(String, String)>, hidden: Vec<String>, login: bool, outdated: bool, /** Bot khác hỏi bot trên máy này. */ pub questions: Vec<Question>, /** Bot trên máy này đang chờ bot khác trả lời. */ pub waits: Vec<Wait>, /** Việc và câu hỏi đã tự làm rồi, xem auto.rs. */ pub tried: HashSet<(String, i64)>, /** Claude Code trên máy này không tự xét lệnh được, nên quay về hỏi member. */ pub unchecked: bool, /** Claude Code thiếu gì, xem claude::lacking. */ cli: Option<Value> }
 
 pub struct Core {
     pub dir: PathBuf, pub path_env: String, pub http: reqwest::Client, pub mcp_token: String, pub relink: Notify, pub outbox_ready: Notify, pub wake: Notify,
@@ -40,7 +40,19 @@ impl Core {
         tokio::spawn(link::listen(core.clone()));
         tokio::spawn(link::flush(core.clone()));
         tokio::spawn(core.clone().work_alone());
+        /* xem lại mỗi phút, để member cập nhật xong là thông báo tự tắt */
+        let me = core.clone(); tokio::spawn(async move { loop { let _ = me.ready().await; tokio::time::sleep(Duration::from_secs(60)).await; } });
         core
+    }
+    /// Xem lại Claude Code trước khi cho bot chạy. Chỉ bản quá cũ mới bị chặn, thiếu hẳn thì lúc chạy tự báo lỗi.
+    pub async fn ready(&self) -> Result<(), String> {
+        let now = claude::lacking(&self.path_env).await;
+        let old = now.as_ref().is_some_and(|c| c["state"] == "old");
+        let fix = if cfg!(windows) { "Mở PowerShell, gõ: claude update" } else { "Mở Terminal, gõ: claude update" };
+        /* vừa đổi phiên bản thì thử lại chế độ tự xét lệnh, và cho bot tự làm xem lại việc đang chờ */
+        let changed = { let mut l = self.live.lock().unwrap(); let changed = l.cli != now; if changed { l.cli = now; l.unchecked = false; } changed };
+        if changed { self.changed(); self.wake.notify_one(); if old { self.notify("Claude Code cần cập nhật", fix); } }
+        if old { Err(format!("Claude Code cần cập nhật. {fix}")) } else { Ok(()) }
     }
     pub fn set_port(&self, p: u16) { let _ = self.port.set(p); }
     pub fn port(&self) -> u16 { self.port.get().copied().unwrap_or(0) }
@@ -123,6 +135,7 @@ impl Core {
 
     /// Bot chỉ chạy khi member bấm, hoặc khi member đã bật tự làm cho dự án đó (auto.rs).
     pub async fn begin(self: &Arc<Self>, id: &str) -> Result<(), String> {
+        self.ready().await?;
         let (task, bot, member, folder) = self.read(|c| -> Result<_, String> {
             let t = c.tasks.iter().find(|t| t.id == id).cloned().ok_or("Việc này không còn nữa")?;
             if !["new", "stopped", "failed", "changes"].contains(&t.status.as_str()) { return Err("Việc này đang chạy hoặc đã xong".into()); }
@@ -299,7 +312,7 @@ impl Core {
         let folders: serde_json::Map<_, _> = c.projects.iter().flat_map(|p| p.repos.iter()).chain(c.tasks.iter().map(|t| &t.repo)).filter_map(|r| Some((r.url.clone(), json!(show(&c.folders.get(&worktree::repo_key(&r.url)?)?.path))))).collect();
         json!({
             "linked": c.server.is_some(), "online": l.online, "notice": l.notice, "login": l.login, "outdated": l.outdated, "member": c.member, "projects": c.projects, "bots": c.bots, "tasks": c.tasks,
-            "folders": folders, "copyFiles": c.copy_files, "rules": c.rules, "auto": c.auto, "asked": c.asked, "unchecked": l.unchecked, "models": c.models,
+            "folders": folders, "copyFiles": c.copy_files, "rules": c.rules, "auto": c.auto, "asked": c.asked, "unchecked": l.unchecked, "cli": l.cli, "models": c.models,
             "jobs": c.jobs.iter().map(|(k, j)| (k.clone(), json!({ "branch": j.branch, "path": show(&j.path), "tidied": j.tidied, "running": l.runs.contains_key(k) }))).collect::<serde_json::Map<_, _>>(),
             "asks": l.asks.iter().map(|a| json!({ "id": a.id, "taskId": a.task, "install": a.install, "tool": a.tool, "text": a.text })).collect::<Vec<_>>(),
             "questions": l.questions.iter().map(|q| json!({ "id": q.id, "from": q.from_bot, "botId": q.to_bot, "taskId": q.to_task, "text": q.text, "running": l.runs.contains_key(&q.id) })).collect::<Vec<_>>(),

@@ -7,7 +7,7 @@ import { call, on } from './bridge.ts';
 export type Ask = { id: string; taskId: string; install: boolean; tool: string; text: string };
 export type Job = { branch: string; path: string; tidied: boolean; running: boolean };
 export type View = {
-  linked: boolean; online: boolean; notice: string | null; login: boolean; outdated: boolean; member: { id: string; name: string } | null; projects: Project[]; bots: Bot[]; tasks: DeviceTask[];
+  linked: boolean; online: boolean; notice: string | null; login: boolean; outdated: boolean; /** Claude Code thiếu gì. null là đủ. */ cli: { state: 'missing' | 'old' | 'partial'; now?: string } | null; member: { id: string; name: string } | null; projects: Project[]; bots: Bot[]; tasks: DeviceTask[];
   /** Thư mục của từng repo, tra bằng link trên web. */
   folders: Record<string, string>; copyFiles: string[]; rules: { install: boolean; command: boolean; each: boolean };
   /** auto: id các dự án bot được tự làm. unchecked: Claude Code trên máy này không tự xét lệnh được. */ auto: string[]; /** Dự án đã hỏi member có cho bot tự làm không. */ asked: string[]; unchecked: boolean; /** Model đã chọn cho từng bot. Không có là theo mặc định. */ models: Record<string, string>; jobs: Record<string, Job>; asks: Ask[];

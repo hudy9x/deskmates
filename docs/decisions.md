@@ -103,7 +103,7 @@ Một đội 6 người, mỗi người có gói Claude Team riêng, cùng giao 
 - Bảng việc chưa gom việc theo mục tiêu, chỉ mở mục tiêu ra mới thấy đủ các bước.
 - Chưa kéo thả, thêm đồ đạc trong phòng được. Phần 3D đã có sẵn hàm (`add`, `rotate`, `grow`, `undo` trong `office.js`) nhưng web chưa có giao diện và chưa lưu.
 
-**Trước 16/02/2027:** mọi máy bật tự làm phải có Claude Code từ 2.1.345. Từ ngày đó bản cũ hơn có thể không xét được lệnh nữa, và app sẽ quay về hỏi từng lệnh.
+**Trước 16/02/2027:** mọi máy bật tự làm phải có Claude Code từ 2.1.345. Từ ngày đó bản cũ hơn có thể không xét được lệnh nữa, và app sẽ quay về hỏi từng lệnh. App đã nhắc cập nhật khi máy có bản cũ hơn (từ bản sau 0.6.1). Đổi mốc thì sửa `FULL` và câu nhắc trong `frame.tsx`.
 
 **Cần theo dõi:** tài liệu Claude Code có nói chế độ `--bare` sẽ thành mặc định của `claude -p`, mà chế độ đó không dùng đăng nhập của gói. Mỗi lần Claude Code cập nhật lớn, hãy chạy `pnpm test:real`.
 

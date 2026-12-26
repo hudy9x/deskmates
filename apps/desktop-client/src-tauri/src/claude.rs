@@ -7,6 +7,8 @@ use tokio::{io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader}, proce
 
 /// Bản cũ hơn hiểu câu trả lời "cho phép" theo cách khác.
 const MIN: (u32, u32, u32) = (2, 1, 248);
+/// Từ bản này mới dùng được đầy đủ: từ 16/02/2027 bản cũ hơn có thể không tự xét lệnh được, xem docs/decisions.md.
+const FULL: (u32, u32, u32) = (2, 1, 345);
 
 pub async fn check(path_env: &str) -> Value {
     let ask = |p: &'static str, a: &'static [&'static str]| async move { let mut c = command(path_env, p, None); c.args(a); run(c, Duration::from_secs(20)).await };
@@ -20,6 +22,14 @@ pub async fn check(path_env: &str) -> Value {
     json!({ "git": git.is_ok(), "claude": ver.is_ok(), "recent": v.is_some_and(|v| v >= MIN), "loggedIn": auth.unwrap_or(false) })
 }
 fn version(s: &str) -> Option<(u32, u32, u32)> { let mut n = s.split_whitespace().next()?.split('.').map(|x| x.parse().ok()); Some((n.next()??, n.next()??, n.next()??)) }
+
+/// Claude Code trên máy còn thiếu gì để bot làm việc. None là đủ, hoặc không đọc được số phiên bản thì không đoán.
+pub async fn lacking(path_env: &str) -> Option<Value> {
+    let mut c = command(path_env, "claude", None); c.arg("--version");
+    match run(c, Duration::from_secs(20)).await { Ok(s) => judge(version(&s)?), Err(_) => Some(json!({ "state": "missing" })) }
+}
+/// "old" là bot không chạy được. "partial" là chạy được nhưng thiếu chức năng.
+fn judge(v: (u32, u32, u32)) -> Option<Value> { (v < FULL).then(|| json!({ "state": if v < MIN { "old" } else { "partial" }, "now": format!("{}.{}.{}", v.0, v.1, v.2) })) }
 
 /// Mở trang đăng nhập của chính Anthropic trong trình duyệt.
 pub async fn login(path_env: &str) -> Result<(), String> { let mut c = command(path_env, "claude", None); c.args(["auth", "login"]); run(c, Duration::from_secs(600)).await.map(|_| ()) }
@@ -305,5 +315,6 @@ mod tests {
     #[test] fn ten_model() {
         for (id, name) in [("claude-opus-5-5", "Opus 5.5"), ("claude-haiku-4-5-20251001", "Haiku 4.5"), ("claude-sonnet-5", "Sonnet 5"), ("claude-opus-5-5[1m]", "Opus 5.5"), ("deepseek/v4", "deepseek/v4"), ("claude-", "claude-"), ("", "")] { assert_eq!(model_name(id), name); }
     }
+    #[test] fn thieu_gi() { let state = |v| judge(v).map(|j| j["state"].as_str().unwrap().to_string()); assert_eq!(state((2, 1, 247)).as_deref(), Some("old")); assert_eq!(state(MIN).as_deref(), Some("partial")); assert_eq!(state((2, 1, 344)).as_deref(), Some("partial")); assert_eq!(state(FULL), None); assert_eq!(state((3, 0, 0)), None); }
     #[test] fn phien_ban() { assert!(version("2.1.323 (Claude Code)").unwrap() >= MIN); assert!(version("1.9.9 (Claude Code)").unwrap() < MIN); assert_eq!(version("lạ"), None); }
 }

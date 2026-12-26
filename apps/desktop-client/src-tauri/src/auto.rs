@@ -36,6 +36,8 @@ impl Core {
         /* đã ngắt khỏi web thì không tự làm gì nữa, dù việc cũ còn trong máy */
         if self.link().is_none() { return; }
         let todo = { let l = self.live.lock().unwrap(); let open: Vec<Question> = l.questions.iter().filter(|q| !l.runs.contains_key(&q.id)).cloned().collect(); self.read(|c| next(c, &open, |b| c.tasks.iter().any(|t| t.bot_id == b && l.runs.contains_key(&t.id)), |k| l.tried.contains(k))) };
+        /* bản quá cũ thì chưa đánh dấu đã thử, để cập nhật xong bot tự làm tiếp */
+        if !todo.is_empty() && self.ready().await.is_err() { return; }
         for x in todo {
             let key = match &x { Next::Task(t) => (t.id.clone(), t.updated_at), Next::Question(q) => (q.id.clone(), 0), Next::Folder(t) => (t.id.clone(), -1) };
             self.live.lock().unwrap().tried.insert(key);

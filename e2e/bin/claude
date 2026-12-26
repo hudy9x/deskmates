@@ -8,7 +8,8 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeF
 import { execSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 const a = process.argv.slice(2), opt = k => a[a.indexOf(k) + 1], out = o => process.stdout.write(JSON.stringify(o) + '\n');
-if (a[0] === '--version') { console.log('2.1.323 (Claude Code)'); process.exit(); }
+/* bài thử muốn giả bản cũ thì ghi số vào FAKE_DIR/version */
+if (a[0] === '--version') { const f = `${process.env.FAKE_DIR}/version`; console.log(`${existsSync(f) ? readFileSync(f, 'utf8').trim() : '2.1.345'} (Claude Code)`); process.exit(); }
 if (a[0] === 'auth') { const on = !process.env.FAKE_LOGGED_OUT; console.log(JSON.stringify({ loggedIn: on })); process.exit(on ? 0 : 1); }
 for (const k of ['-p', '--restricted', '--strict-mcp-config', '--verbose']) if (!a.includes(k)) { console.error('thiếu ' + k); process.exit(2); }
 const id = a.includes('--resume') ? opt('--resume') : opt('--session-id'), mem = `${process.env.FAKE_DIR}/${id}`;
