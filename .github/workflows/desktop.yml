@@ -11,7 +11,8 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
+      # chỉ cài phần app cần. Server có SQLite phải biên dịch C++, dễ hỏng trên máy Windows của GitHub
+      - run: pnpm install --frozen-lockfile --filter "@vo/desktop-client..."
       - run: pnpm build:desktop
       - uses: actions/upload-artifact@v4
         with:
