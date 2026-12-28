@@ -109,3 +109,7 @@ Máy member cần Git đã đăng nhập, và Claude Code từ 2.1.248 đã đă
 | [docs/development.md](docs/development.md) | Lệnh, cổng, kiểm thử, lỗi hay gặp |
 | [docs/deployment.md](docs/deployment.md) | Đưa lên máy chủ, sao lưu, đóng gói app |
 | [docs/decisions.md](docs/decisions.md) | Vì sao làm vậy, đang tới đâu, còn thiếu gì |
+
+## Giấy phép
+
+[MIT](LICENSE)
