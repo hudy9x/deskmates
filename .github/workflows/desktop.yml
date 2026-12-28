@@ -1,5 +1,5 @@
-# Tạo bộ cài Desktop Client cho macOS và Windows. Chạy tay trong mục Actions trên GitHub, xong thì tải file ở cuối trang của lần chạy đó.
-name: Desktop Client
+# Tạo bộ cài deskmate-client cho macOS và Windows. Chạy tay trong mục Actions trên GitHub, xong thì tải file ở cuối trang của lần chạy đó.
+name: deskmate-client
 on: workflow_dispatch
 permissions: { contents: read }
 jobs:

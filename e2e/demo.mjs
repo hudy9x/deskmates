@@ -33,4 +33,4 @@ if (!fresh) {
   await give(tuan, 'Viết API đăng nhập', 'do: write api/login.ts export const login = async () => ({ ok: true });\ndo: run pnpm add zod', t, true);
   await give(tuan, 'Khoá tài khoản sau 5 lần sai', 'Khoá 15 phút, báo rõ còn bao lâu.', t);
 }
-console.log(`\nWeb:             ${w.URL}\nDesktop Client:  http://localhost:5176 (máy của Tuấn)\n${fresh ? `Mã cài đặt:      ${code}` : `Đăng nhập:       ${owner.email} / ${owner.password}`}\nThư mục:         ${w.dir}\nBấm Ctrl+C để tắt.`);
+console.log(`\nWeb:             ${w.URL}\ndeskmate-client: http://localhost:5176 (máy của Tuấn)\n${fresh ? `Mã cài đặt:      ${code}` : `Đăng nhập:       ${owner.email} / ${owner.password}`}\nThư mục:         ${w.dir}\nBấm Ctrl+C để tắt.`);

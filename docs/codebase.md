@@ -53,7 +53,7 @@ design/             Bản preview v1, v2, v3 và trang kiến trúc, chỉ để
 - `api.ts`: gọi server, lỗi luôn là một câu tiếng Việt.
 - `frame.tsx`: các khung trang `Page`, `Bare`, `Plain`.
 
-### Desktop Client: `apps/desktop-client`
+### deskmate-client: `apps/desktop-client`
 
 Giao diện ở `src/`:
 

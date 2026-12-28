@@ -52,7 +52,7 @@ Chạy ngay trên máy chủ. Mọi nơi đang đăng nhập bằng tài khoản
 
 Đóng cửa sổ chỉ cất app xuống tray, bot vẫn làm tiếp. Tắt hẳn: bấm chuột phải vào biểu tượng ở tray, chọn **Quit**. Bot đang làm dở sẽ dừng, lần sau mở app rồi bấm làm tiếp.
 
-## Đóng gói Desktop Client
+## Đóng gói deskmate-client
 
 1. Tăng số phiên bản ở **hai** file: `apps/desktop-client/src-tauri/tauri.conf.json` và `apps/desktop-client/src-tauri/Cargo.toml`.
 2. Chạy:
@@ -68,6 +68,6 @@ Bộ cài nằm trong `apps/desktop-client/src-tauri/target/release/bundle/`:
 
 Lệnh này cũng chép bộ cài vào `apps/server/downloads`, và trang **Đội → Kết nối máy** trên web có ngay nút tải. Server nằm ở máy khác, hoặc bộ cài làm từ GitHub, thì chép file vào thư mục đó, giữ nguyên tên. Web luôn đưa ra bản mới nhất của từng loại máy.
 
-Chạy trên máy nào thì ra bộ cài cho máy đó. Không có máy Windows thì đưa kho lên GitHub, vào mục Actions, chọn **Desktop Client**, bấm Run workflow. Hai bộ cài nằm ở cuối trang của lần chạy đó.
+Chạy trên máy nào thì ra bộ cài cho máy đó. Không có máy Windows thì đưa kho lên GitHub, vào mục Actions, chọn **deskmate-client**, bấm Run workflow. Hai bộ cài nằm ở cuối trang của lần chạy đó.
 
 App chưa ký bằng tài khoản Apple hay chứng chỉ Windows, nên máy khác sẽ cảnh báo ở lần mở đầu. Trên macOS thì vào Cài đặt hệ thống, Quyền riêng tư & Bảo mật, bấm **Vẫn mở**. Bản macOS được ký tạm (`signingIdentity: "-"`): bỏ dòng này thì macOS báo app bị hỏng và không có nút Vẫn mở. Kiểm tra bằng `codesign -v --deep --strict`.

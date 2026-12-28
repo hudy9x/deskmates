@@ -46,7 +46,7 @@ fn show(app: &AppHandle) {
 #[cfg(target_os = "macos")]
 fn top_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
     use tauri::menu::{PredefinedMenuItem as P, Submenu};
-    let main = Submenu::with_items(app, "Desktop Client", true, &[&P::hide(app, None)?, &P::hide_others(app, None)?, &P::separator(app)?, &MenuItem::with_id(app, "hide", "Đóng cửa sổ, bot vẫn làm tiếp", true, Some("Cmd+Q"))?])?;
+    let main = Submenu::with_items(app, "deskmate-client", true, &[&P::hide(app, None)?, &P::hide_others(app, None)?, &P::separator(app)?, &MenuItem::with_id(app, "hide", "Đóng cửa sổ, bot vẫn làm tiếp", true, Some("Cmd+Q"))?])?;
     let edit = Submenu::with_items(app, "Edit", true, &[&P::undo(app, None)?, &P::redo(app, None)?, &P::separator(app)?, &P::cut(app, None)?, &P::copy(app, None)?, &P::paste(app, None)?, &P::select_all(app, None)?])?;
     let window = Submenu::with_items(app, "Window", true, &[&P::minimize(app, None)?, &P::close_window(app, None)?])?;
     Menu::with_items(app, &[&main, &edit, &window])
@@ -64,8 +64,8 @@ pub fn run() {
                 else { let _ = h.emit(name, v); }
             });
             app.manage(tauri::async_runtime::block_on(Core::start(dir, Box::new(secrets::Keychain), emit)));
-            let menu = Menu::with_items(app, &[&MenuItem::with_id(app, "open", "Mở Desktop Client", true, None::<&str>)?, &MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?])?;
-            TrayIconBuilder::new().icon(app.default_window_icon().unwrap().clone()).tooltip("Desktop Client").menu(&menu).show_menu_on_left_click(false)
+            let menu = Menu::with_items(app, &[&MenuItem::with_id(app, "open", "Mở deskmate-client", true, None::<&str>)?, &MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?])?;
+            TrayIconBuilder::new().icon(app.default_window_icon().unwrap().clone()).tooltip("deskmate-client").menu(&menu).show_menu_on_left_click(false)
                 .on_tray_icon_event(|t, e| if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = e { show(t.app_handle()) }).build(app)?;
             #[cfg(target_os = "macos")]
             app.set_menu(top_menu(app.handle())?)?;

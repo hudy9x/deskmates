@@ -5,7 +5,7 @@ Deskmates là văn phòng 3D để một đội giao việc cho bot. Việc đư
 ## Ba phần
 
 ```
- Web (trình duyệt)  ──HTTP + WebSocket──  Server  ──WebSocket + HTTP──  Desktop Client (máy member)
+ Web (trình duyệt)  ──HTTP + WebSocket──  Server  ──WebSocket + HTTP──  deskmate-client (máy member)
  giao, xem, duyệt                         lưu, chuyển tin               chạy Claude Code, Git
                                                                               │
                                           repo GitHub / GitLab  ◄──git push───┘
@@ -15,7 +15,7 @@ Deskmates là văn phòng 3D để một đội giao việc cho bot. Việc đư
 |---|---|---|---|
 | Web | `apps/web` | Dự án, văn phòng 3D, giao việc, xem nhật ký, duyệt | Không trả lời thay member khi bot xin quyền |
 | Server | `apps/server` | Lưu dữ liệu, kiểm tra luật, đẩy trạng thái tới web và app | Không chạy Claude, không giữ repo, chỉ giữ diff để duyệt |
-| Desktop Client | `apps/desktop-client` | Tạo worktree, mở Claude Code, hỏi quyền, đẩy nhánh | Không đọc và không lưu đăng nhập Claude |
+| deskmate-client | `apps/desktop-client` | Tạo worktree, mở Claude Code, hỏi quyền, đẩy nhánh | Không đọc và không lưu đăng nhập Claude |
 
 App luôn tự nối ra server. Server không bao giờ nối vào máy member, nên máy member không cần mở cổng hay SSH.
 

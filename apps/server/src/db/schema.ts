@@ -48,5 +48,5 @@ export const runs = sqliteTable('runs', {
   id: text().primaryKey(), taskId: text('task_id').notNull().references(() => tasks.id), answer: integer({ mode: 'boolean' }).notNull(), model: text().notNull(),
   input: integer().notNull(), output: integer().notNull(), cacheRead: integer('cache_read').notNull(), cacheWrite: integer('cache_write').notNull(), usd: real(), ms: integer().notNull(), at: integer().notNull(),
 }, t => [index('runs_task').on(t.taskId)]);
-/* id của những mục đã nhận từ Desktop Client, để gửi lại không bị tính hai lần */
+/* id của những mục đã nhận từ deskmate-client, để gửi lại không bị tính hai lần */
 export const receivedOps = sqliteTable('received_ops', { id: text().primaryKey() });

@@ -18,7 +18,7 @@ export const joinRoute = ({ db, hub }: Ctx) => new Hono().post('/', async c => {
   catch (e) { if (e instanceof UserError && e.status === 401) misses.push(now); throw e; }
 });
 
-/** Các địa chỉ cho Desktop Client. Mỗi máy có mã kết nối riêng và chỉ thấy việc của người đó. */
+/** Các địa chỉ cho deskmate-client. Mỗi máy có mã kết nối riêng và chỉ thấy việc của người đó. */
 export const deviceRoutes = ({ db, hub, deviceState }: Ctx) => new Hono<{ Variables: { me: { id: string; name: string } } }>()
   .use(async (c, next) => {
     const me = memberByToken(db, c.req.header('authorization')?.replace(/^Bearer /, '') ?? '');

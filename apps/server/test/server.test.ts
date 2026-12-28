@@ -246,10 +246,10 @@ test('server có tên miền thật thì không bao giờ đưa mã cài đặt'
 });
 
 test('bộ cài: lấy bản mới nhất cho từng loại máy, đường dẫn lạ không mở được file nào', async () => {
-  const d = mkdtempSync(join(tmpdir(), 'vo-dl-')); for (const f of ['Desktop Client_0.9.0_aarch64.dmg', 'Desktop Client_0.10.0_aarch64.dmg', 'Desktop Client_0.9.0_x64-setup.exe', 'ghi-chu.txt']) writeFileSync(join(d, f), f);
-  expect(installers(d).map(x => [x.id, x.version, x.file])).toEqual([['mac-arm64', '0.10.0', 'Desktop Client_0.10.0_aarch64.dmg'], ['windows', '0.9.0', 'Desktop Client_0.9.0_x64-setup.exe']]); expect(installers(join(d, 'khong-co'))).toEqual([]); rmSync(d, { recursive: true });
+  const d = mkdtempSync(join(tmpdir(), 'vo-dl-')); for (const f of ['deskmate-client_0.9.0_aarch64.dmg', 'deskmate-client_0.10.0_aarch64.dmg', 'deskmate-client_0.9.0_x64-setup.exe', 'ghi-chu.txt']) writeFileSync(join(d, f), f);
+  expect(installers(d).map(x => [x.id, x.version, x.file])).toEqual([['mac-arm64', '0.10.0', 'deskmate-client_0.10.0_aarch64.dmg'], ['windows', '0.9.0', 'deskmate-client_0.9.0_x64-setup.exe']]); expect(installers(join(d, 'khong-co'))).toEqual([]); rmSync(d, { recursive: true });
   expect((await call('GET', '/api/installers', undefined, { cookie: '' })).status).toBe(401); const have = (await call('GET', '/api/installers')).body as { id: string; size: number }[]; expect(have).toEqual(installers().map(({ id, version, size }) => ({ id, version, size })));
-  for (const x of have) { const r = await fetch(`${URL}/download/${x.id}`); expect(r.headers.get('content-disposition')).toMatch(/^attachment; filename="Desktop Client_/); expect((await r.arrayBuffer()).byteLength).toBe(x.size); }
+  for (const x of have) { const r = await fetch(`${URL}/download/${x.id}`); expect(r.headers.get('content-disposition')).toContain(`filename="${installers().find(i => i.id === x.id)!.file}"`); expect((await r.arrayBuffer()).byteLength).toBe(x.size); }
   for (const x of ['linux', '..%2F..%2Fpackage.json', 'mac']) expect((await fetch(`${URL}/download/${x}`)).status).toBe(404);
 });
 

@@ -19,5 +19,5 @@ cap('Chưa có bot để giao việc', 'Bot đá cuội, giống nhân vật tro
 await web.to(H + '/tasks/new'); await web.see('Dự án chưa có bot nào'); await rest(2200); await web.snap('no-bot');
 cap('Danh sách dự án', 'Căn phòng nhìn chéo ở ô Tạo dự án', 'web', 'minh'); await web.to(w.URL); await web.see('Chọn từ văn phòng mẫu'); await rest(2400); await web.snap('projects');
 cap('Đăng nhập', 'Ổ khóa', 'web', 'minh'); await web.click('Đăng xuất', 300); await until('màn đăng nhập', () => web.js(`document.querySelector('.card h2')?.innerText==='Đăng nhập'`)); await rest(2200); await web.snap('login');
-cap('Thêm bot trong Desktop Client', 'Icon bot nằm ở dòng Thêm bot', 'app', 'minh'); await member.minh.connect('Minh', { name: 'Bot Minh', role: 'Backend', shape: 'drop', color: '#4FA39B' }); await minh.see('Thêm bot'); await rest(2600); await minh.snap('app-bots');
+cap('Thêm bot trong deskmate-client', 'Icon bot nằm ở dòng Thêm bot', 'app', 'minh'); await member.minh.connect('Minh', { name: 'Bot Minh', role: 'Backend', shape: 'drop', color: '#4FA39B' }); await minh.see('Thêm bot'); await rest(2600); await minh.snap('app-bots');
 await finish();

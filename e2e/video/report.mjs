@@ -20,7 +20,7 @@ const plays = [
 const { web, app, H, w, P, ids, member, cap, is, until, task, nap: rest, start, finish } = await studio({
   out: 'report-demo.mp4', plays, repos: [[WEB, 'main']], project: { name: 'Quán ăn', template: 'cafe', description: 'Trang web của quán.', workflow: '' },
   people: [{ key: 'minh', name: 'Minh', bot: { name: 'Bot Minh', role: 'Backend', shape: 'drop', color: '#4FA39B' } }, { key: 'lan', name: 'Lan', bot: { name: 'Bot Lan', role: 'Frontend', shape: 'leaf', color: '#A794D6' } }],
-  intro: ['Báo cáo chi phí của dự án', 'Mỗi bot tốn bao nhiêu, cho mục tiêu nào, bằng model gì.\nQuay với bot giả, số tiền là số mẫu'], outro: ['Có số ngay khi bot chạy xong', 'Tiền là giá tương đương khi gọi API, không phải hoá đơn\nMember cần cài Desktop Client mới'],
+  intro: ['Báo cáo chi phí của dự án', 'Mỗi bot tốn bao nhiêu, cho mục tiêu nào, bằng model gì.\nQuay với bot giả, số tiền là số mẫu'], outro: ['Có số ngay khi bot chạy xong', 'Tiền là giá tương đương khi gọi API, không phải hoá đơn\nMember cần cài deskmate-client mới'],
 });
 /* làm sẵn hai mục tiêu trước khi quay, trong đó có một lượt sửa và một lượt bị dừng */
 await member.lan.call('save_bot', { id: ids.lan, bot: { name: 'Bot Lan', role: 'Frontend', shape: 'leaf', color: '#A794D6' }, model: 'sonnet' });

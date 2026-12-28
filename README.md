@@ -1,6 +1,6 @@
 # Deskmates
 
-Văn phòng 3D để một đội giao việc cho bot. Bạn giao và duyệt việc trên web. Bot là Claude Code, chạy trên máy của từng member qua app Desktop Client, bằng gói Claude của chính họ.
+Văn phòng 3D để một đội giao việc cho bot. Bạn giao và duyệt việc trên web. Bot là Claude Code, chạy trên máy của từng member qua app deskmate-client, bằng gói Claude của chính họ.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/office-dark.webp">
@@ -24,9 +24,9 @@ Member bấm nhận thì bot mới chạy, hoặc bật "Bot tự làm" cho từ
 
 <table>
   <tr>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/accept-dark.webp"><img src="docs/images/accept-light.webp" width="260" alt="Desktop Client: màn nhận việc"></picture><br>Nhận việc</td>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/running-dark.webp"><img src="docs/images/running-light.webp" width="260" alt="Desktop Client: nhật ký khi bot đang làm"></picture><br>Theo dõi bot làm</td>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/ask-dark.webp"><img src="docs/images/ask-light.webp" width="260" alt="Desktop Client: bot xin chạy lệnh npm test"></picture><br>Cho phép lệnh</td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/accept-dark.webp"><img src="docs/images/accept-light.webp" width="260" alt="deskmate-client: màn nhận việc"></picture><br>Nhận việc</td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/running-dark.webp"><img src="docs/images/running-light.webp" width="260" alt="deskmate-client: nhật ký khi bot đang làm"></picture><br>Theo dõi bot làm</td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/ask-dark.webp"><img src="docs/images/ask-light.webp" width="260" alt="deskmate-client: bot xin chạy lệnh npm test"></picture><br>Cho phép lệnh</td>
   </tr>
 </table>
 
@@ -74,7 +74,7 @@ pnpm install && pnpm build && pnpm start
 
 Mở `http://localhost:8787` và đăng ký. Mở từ máy khác thì cần thêm **mã cài đặt** đang hiện trong cửa sổ server.
 
-**Desktop Client**, cho máy của từng member. Kho này không kèm sẵn bộ cài, nên bạn tự đóng gói một lần:
+**deskmate-client**, cho máy của từng member. Kho này không kèm sẵn bộ cài, nên bạn tự đóng gói một lần:
 
 ```bash
 pnpm build:desktop

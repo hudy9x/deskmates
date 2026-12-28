@@ -22,7 +22,7 @@ function Cli() {
 const TABS = [{ id: 'home', label: 'Bot' }, { id: 'folders', label: 'Thư mục' }, { id: 'rules', label: 'Quyền' }] as const;
 export function Main({ children }: { children: ReactNode }) {
   const v = useView(), at = useApp(s => s.page.at) as (typeof TABS)[number]['id'], need = v.asks.length > 0 || v.questions.length > 0 || v.tasks.some(t => t.status === 'new' || t.status === 'changes');
-  return <Win head={<Seg nav label="Desktop Client" value={at} options={TABS.map(t => ({ ...t, dot: t.id === 'home' && at !== 'home' && need }))} onChange={id => go({ at: id })} />}>
+  return <Win head={<Seg nav label="deskmate-client" value={at} options={TABS.map(t => ({ ...t, dot: t.id === 'home' && at !== 'home' && need }))} onChange={id => go({ at: id })} />}>
     {!v.online && <p className="off" role="status"><i className="dot" />Đang nối lại với web. Bot vẫn làm tiếp.</p>}<Cli />{children}
   </Win>;
 }

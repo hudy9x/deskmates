@@ -84,7 +84,7 @@ export function decide(db: Db, id: string, what: Decision, note = ''): TaskEvent
   return event;
 }
 
-/* ---------- Desktop Client báo về ----------
+/* ---------- deskmate-client báo về ----------
    Mục đến trễ hoặc không còn hợp lệ thì bỏ qua, không báo lỗi, để hàng đợi trên máy member không bị kẹt. */
 const RUNNING: Status[] = ['working', 'asking', 'stopped', 'failed', 'changes'];
 export function applyOps(db: Db, memberId: string, ops: Op[]): TaskEvent[] {
@@ -106,7 +106,7 @@ export function applyOps(db: Db, memberId: string, ops: Op[]): TaskEvent[] {
       else if (o.op === 'back') { if (RUNNING.includes(s) && ['join', 'report'].includes(kind(o.taskId))) sendBack(db, full(o.taskId), o, log); }
       else if (o.op === 'submit' && ['plan', 'check'].includes(kind(o.taskId))) {
         /* app bản cũ không biết việc chia mục tiêu và việc duyệt, nên làm như việc thường */
-        if (RUNNING.includes(s)) { move(tx, o.taskId, { status: 'failed' }); log({ id: randomUUID(), taskId: o.taskId, kind: 'error', text: 'Desktop Client trên máy này là bản cũ nên chưa biết làm loại việc này. Hãy cài bản mới rồi thử lại.', detail: '', at: Date.now() }); }
+        if (RUNNING.includes(s)) { move(tx, o.taskId, { status: 'failed' }); log({ id: randomUUID(), taskId: o.taskId, kind: 'error', text: 'deskmate-client trên máy này là bản cũ nên chưa biết làm loại việc này. Hãy cài bản mới rồi thử lại.', detail: '', at: Date.now() }); }
       }
       else if (o.op === 'submit') { if (RUNNING.includes(s)) /* nhánh ghép của một repo thì xong luôn, chủ dự án chỉ xem bản báo cáo cuối */ move(tx, o.taskId, { status: kind(o.taskId) === 'join' ? 'done' : 'review', summary: o.summary, diff: o.diff, docs: o.docs, note: null }); }
       else log({ id: o.id, taskId: o.taskId, kind: o.kind, text: o.text, detail: o.detail, at: o.at });

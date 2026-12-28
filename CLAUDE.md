@@ -1,6 +1,6 @@
 # Deskmates
 
-Văn phòng 3D để một đội 6 người giao việc cho bot. Web giao và duyệt việc. Bot là Claude Code chạy trên máy từng member, bằng gói Claude của chính họ, qua app Desktop Client. Ưu tiên hiện tại: **đơn giản**.
+Văn phòng 3D để một đội 6 người giao việc cho bot. Web giao và duyệt việc. Bot là Claude Code chạy trên máy từng member, bằng gói Claude của chính họ, qua app deskmate-client. Ưu tiên hiện tại: **đơn giản**.
 
 Trả lời người dùng bằng tiếng Việt, ngắn và dễ hiểu.
 
@@ -42,7 +42,7 @@ File quan trọng nhất:
 
 ```bash
 pnpm dev              # server + web, http://localhost:5175
-pnpm dev:desktop      # Desktop Client
+pnpm dev:desktop      # deskmate-client
 pnpm demo             # cả hệ thống với bot giả, cần build web và bridge trước
 pnpm typecheck && pnpm test
 pnpm test:rust

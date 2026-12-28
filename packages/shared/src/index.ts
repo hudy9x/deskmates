@@ -54,7 +54,7 @@ export type ProjectInput = z.infer<typeof ProjectInput>;
 /* mẫu văn phòng: cách bày và màu của từng mẫu nằm ở apps/web/src/office/scene.ts */
 /** Độ dài mật khẩu ngắn nhất của tài khoản web. */
 export const MIN_PASSWORD = 4;
-/** Bộ cài Desktop Client mà server đang có. id cũng là đoạn cuối của link tải: /download/<id>. */
+/** Bộ cài deskmate-client mà server đang có. id cũng là đoạn cuối của link tải: /download/<id>. */
 export type Installer = { id: 'mac-arm64' | 'mac-x64' | 'windows'; version: string; size: number };
 
 export const TEMPLATES = ['studio', 'garden', 'workshop', 'cafe'] as const;
@@ -132,7 +132,7 @@ export const tokens = (n: number) => { const f = (x: number) => (x < 100 ? Math.
 /** Một câu gọn: $4,73, 8 lượt chạy, 15 phút. */
 export const sumLine = (s: Sum) => `${s.partial === s.runs ? 'Chưa có số tiền' : money(s.usd)}, ${s.runs} lượt chạy, ${span(s.ms)}`;
 
-/* ---------- Desktop Client gửi lên server ----------
+/* ---------- deskmate-client gửi lên server ----------
    Mỗi mục có id riêng. Rớt mạng thì gửi lại, server bỏ qua id đã nhận. */
 const op = { id: z.uuid(), taskId: z.string(), at: z.number().int() }, count = z.number().int().min(0).max(1e12);
 export const Op = z.discriminatedUnion('op', [
@@ -156,7 +156,7 @@ export const Op = z.discriminatedUnion('op', [
 export type Op = z.infer<typeof Op>;
 export const OpBatch = z.object({ ops: z.array(Op).max(100) });
 /* app bản cũ không gửi tên, vì khi đó tên nằm trong lời mời */
-export const JoinInput = z.object({ code: z.string().trim().max(60), name: z.string({ error: 'App này là bản cũ. Hãy cài bản Desktop Client mới nhất.' }).trim().min(1, 'Cần có tên của bạn').max(40, 'Tên dài quá'), device: text(80) });
+export const JoinInput = z.object({ code: z.string().trim().max(60), name: z.string({ error: 'App này là bản cũ. Hãy cài bản deskmate-client mới nhất.' }).trim().min(1, 'Cần có tên của bạn').max(40, 'Tên dài quá'), device: text(80) });
 
 /* ---------- server đẩy xuống ---------- */
 /** Chỉ gồm dự án mà bot của máy này đang ở. Trường me từng tên là member; app cũ không thấy nó sẽ tự báo cần cập nhật. */

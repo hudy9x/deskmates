@@ -27,7 +27,7 @@ export function Connect() {
   const renew = async () => { if (!sure) return ask(true); ask(false); await attempt(() => api('POST', '/team/code'), 'Đã đổi mã đội'); };
   return <Page cls="sc"><div className="cnn">
     <section><div className="chd"><button className="ib" type="button" aria-label="Quay lại" onClick={() => go('/team')}><Icon name="back" /></button></div><h2>Kết nối máy</h2><p className="lead">Làm một lần trên mỗi máy, khoảng vài phút.</p><ol>
-      <Step n={1} title="Tải Desktop Client"><p>Mở file vừa tải{files[0]?.id === 'windows' ? ' rồi cài' : ', kéo app vào Applications'}. Máy cần có sẵn Git và Claude Code.</p>
+      <Step n={1} title="Tải deskmate-client"><p>Mở file vừa tải{files[0]?.id === 'windows' ? ' rồi cài' : ', kéo app vào Applications'}. Máy cần có sẵn Git và Claude Code.</p>
         <div className="dl">{files.map((f, i) => <a key={f.id} className={`pill ${i ? '' : 'k'}`} href={`/download/${f.id}`} download><Icon name="down" />{OS[f.id]}</a>)}</div>
         {files[0] ? <p className="note">Bản {files[0].version}, {(files[0].size / 1e6).toFixed(0)} MB.{files[0].id !== 'windows' && ' macOS chặn lần mở đầu thì vào Cài đặt hệ thống, Quyền riêng tư & Bảo mật, bấm Vẫn mở.'}</p> : apps && <p className="note">Chưa có bộ cài. Chạy <code>pnpm build:desktop</code> trên máy chạy server.</p>}</Step>
       <Step n={2} title="Dán địa chỉ và mã đội" pic={<Shot light={join} dark={joinDark} zoom={112} x={6} y={68} alt="App hỏi địa chỉ web, mã đội và tên" />}><p>Bấm <b>Chép cả hai</b>, dán vào một ô bất kỳ trong app, rồi nhập tên của bạn.</p></Step>

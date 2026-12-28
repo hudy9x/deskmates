@@ -1,4 +1,4 @@
-// Dựng một môi trường thử hoàn toàn trong thư mục tạm: repo Git, server, và phần lõi Desktop Client.
+// Dựng một môi trường thử hoàn toàn trong thư mục tạm: repo Git, server, và phần lõi deskmate-client.
 import { execFileSync, spawn } from 'node:child_process';
 import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

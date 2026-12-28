@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Installer } from '@vo/shared';
 
-/** Nơi đặt bộ cài Desktop Client. "pnpm build:desktop" tự chép vào đây; bộ cài làm trên máy khác thì chép tay. */
+/** Nơi đặt bộ cài deskmate-client. "pnpm build:desktop" tự chép vào đây; bộ cài làm trên máy khác thì chép tay. */
 export const DOWNLOADS = fileURLToPath(new URL('../../downloads', import.meta.url));
 /* tên file do Tauri đặt */
 const KINDS: [Installer['id'], RegExp][] = [['mac-arm64', /_(\d+)\.(\d+)\.(\d+)_aarch64\.dmg$/], ['mac-x64', /_(\d+)\.(\d+)\.(\d+)_x64\.dmg$/], ['windows', /_(\d+)\.(\d+)\.(\d+)_x64-setup\.exe$/]];

@@ -14,7 +14,7 @@ export function ReportPage() {
   /* bot đang chạy thì trạng thái đổi liên tục, nên chờ một nhịp rồi mới tải lại */
   useEffect(() => { const t = setTimeout(() => { first.current = false; api<Report>('GET', `/projects/${pid}/report`).then(x => { set(x); fail(''); }, e => fail(e.message)); }, first.current ? 0 : 800); return () => clearTimeout(t); }, [s, pid]);
   if (!r) return <Page>{bad && <div className="none"><h2>Chưa mở được báo cáo</h2><p className="lead">{bad}</p></div>}</Page>;
-  if (!r.total.runs) return <Page><div className="none"><h2>Chưa có số liệu</h2><p className="lead">{r.blank ? 'Những việc đã xong được làm bằng app bản cũ. Cài Desktop Client mới thì các lượt chạy sau sẽ có số.' : 'Bot chạy xong lượt đầu tiên thì chi phí hiện ở đây.'}</p></div></Page>;
+  if (!r.total.runs) return <Page><div className="none"><h2>Chưa có số liệu</h2><p className="lead">{r.blank ? 'Những việc đã xong được làm bằng app bản cũ. Cài deskmate-client mới thì các lượt chạy sau sẽ có số.' : 'Bot chạy xong lượt đầu tiên thì chi phí hiện ở đây.'}</p></div></Page>;
   return <Page cls="sc"><div className="rpt" ref={box}>
     <header><div><h2>Báo cáo chi phí</h2><p className="lead">{s.project.name}</p></div><Cta arrow={false} onClick={() => download(box.current!, s.project.name)}>Tải file HTML</Cta></header><Body r={r} pid={pid} /></div></Page>;
 }

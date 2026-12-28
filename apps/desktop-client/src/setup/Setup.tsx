@@ -18,7 +18,7 @@ export function Setup({ ready, onReady }: { ready: boolean; onReady: () => void 
 }
 
 /** App và web không hiểu nhau. Cập nhật xong mở lại là chạy tiếp, không phải kết nối lại. */
-export const Outdated = () => <Win center head={null}><Tile name="warn" tone="w" /><h2>Cần cập nhật app</h2><p className="lead">App này và web khác phiên bản. Hãy cài bản Desktop Client mới nhất rồi mở lại. Không cần kết nối lại từ đầu.</p><Foot>{null}</Foot></Win>;
+export const Outdated = () => <Win center head={null}><Tile name="warn" tone="w" /><h2>Cần cập nhật app</h2><p className="lead">App này và web khác phiên bản. Hãy cài bản deskmate-client mới nhất rồi mở lại. Không cần kết nối lại từ đầu.</p><Foot>{null}</Foot></Win>;
 
 /** Chủ dự án chép địa chỉ và mã trong một tin nhắn. Dán cả tin vào ô nào cũng được. */
 const split = (t: string) => { const server = t.match(/https?:\/\/[^\s/]+/)?.[0], code = t.match(/(?:^|[\s:])([2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4})(?=\s|$)/i)?.[1]; return server && code ? { server, code } : null; };

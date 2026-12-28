@@ -8,13 +8,13 @@ Cần Node 24, pnpm 10 và Git. Sửa phần lõi hoặc đóng gói app thì c�
 |---|---|
 | `pnpm install` | Cài thư viện |
 | `pnpm dev` | Server và web, mở `http://localhost:5175` |
-| `pnpm dev:desktop` | Desktop Client bản phát triển |
+| `pnpm dev:desktop` | deskmate-client bản phát triển |
 | `pnpm build` | Build web để server trả ra |
 | `pnpm start` | Chạy bản thật ở `http://localhost:8787`, cần `pnpm build` trước |
 | `pnpm demo` | Mở cả hệ thống với dữ liệu mẫu và bot giả |
 | `pnpm typecheck` | Kiểm tra kiểu TypeScript |
 | `pnpm test` | Thử `shared` và `server` |
-| `pnpm test:rust` | Thử phần lõi Desktop Client |
+| `pnpm test:rust` | Thử phần lõi deskmate-client |
 | `pnpm test:e2e` | Thử trọn một việc, các tình huống hỏng (`run.mjs`), hai bot phối hợp (`team.mjs`), bot tự làm (`auto.mjs`), bot trưởng nhóm (`lead.mjs`) và những gì chọn riêng cho từng bot: skill, model (`skill.mjs`), và báo cáo chi phí (`report.mjs`), với bot giả. Sáu file chạy cùng lúc được. `node e2e/lead.mjs 2` chỉ chạy phần 2 |
 | `pnpm test:real` | Như trên, thu gọn, với Claude Code thật. Tốn lượt dùng của người chạy. `AUTO=1 pnpm test:real` thử dự án đã bật tự làm |
 | `pnpm test:real:lead` | Bot trưởng nhóm với Claude Code thật: ba bot, một mục tiêu nhỏ, có cài một lỗi để xem nó duyệt kỹ không. Khoảng 5 phút và 9 lần gọi Claude. Nhật ký và code ở `/tmp/vo-real-lead`. `DRY=1` thì chạy khan với bot giả |
@@ -77,7 +77,7 @@ Repo trong bài thử là repo Git trên đĩa. Git được cấu hình để �
 |---|---|
 | 8787 | Server |
 | 5175 | Web khi phát triển |
-| 5176 | Giao diện Desktop Client khi phát triển, và trong `pnpm demo` |
+| 5176 | Giao diện deskmate-client khi phát triển, và trong `pnpm demo` |
 | 18800–18812 | `test:e2e` (18800–18809) và `demo` (1881x) |
 | 18820, 18821 | `test:real` |
 | 18880–18883 | `test:real:lead` |
