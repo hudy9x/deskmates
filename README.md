@@ -74,13 +74,9 @@ pnpm install && pnpm build && pnpm start
 
 Mở `http://localhost:8787` và đăng ký. Mở từ máy khác thì cần thêm **mã cài đặt** đang hiện trong cửa sổ server.
 
-**deskmate-client**, cho máy của từng member. Kho này không kèm sẵn bộ cài, nên bạn tự đóng gói một lần:
+**deskmate-client**, cho máy của từng member: tải bộ cài macOS (chip Apple) hoặc Windows ở trang [Releases](https://github.com/hudy9x/deskmates/releases/latest).
 
-```bash
-pnpm build:desktop
-```
-
-Đóng gói trên máy chạy server thì nút tải hiện ngay ở trang **Đội → Kết nối máy** trên web. Lệnh chạy trên hệ máy nào thì ra bộ cài cho hệ máy đó, xem thêm ở [docs/deployment.md](docs/deployment.md).
+Muốn có nút tải ngay ở trang **Đội → Kết nối máy** trên web thì chép bộ cài vào `apps/server/downloads`, giữ nguyên tên file. Tự đóng gói bằng `pnpm build:desktop`, xem [docs/deployment.md](docs/deployment.md).
 
 Máy member cần Git đã đăng nhập, và Claude Code từ 2.1.248 đã đăng nhập bằng gói của họ.
 
