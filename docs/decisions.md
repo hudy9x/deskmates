@@ -57,7 +57,7 @@ Một đội 6 người, mỗi người có gói Claude Team riêng, cùng giao 
 
 ## Tình trạng ngày 25/12/2026
 
-**Chạy được:** đăng ký và đăng nhập, nhiều dự án, trang Kết nối máy có link tải app (video từ đăng ký tới lúc bot vào dự án: `docs/04-start-demo.mp4`), bốn mẫu văn phòng, thêm bot, một bot dùng lại ở nhiều dự án (thêm ngay trên trang của bot, video: `docs/05-projects-demo.mp4`), giao việc, xem bot làm trực tiếp, xin quyền, tạm dừng và làm tiếp, duyệt và yêu cầu sửa, nhiều repo, làm tiếp sau khi mất mạng. Giao mục tiêu cho cả đội, việc nối tiếp nhau, bot hỏi bot. Bot nhận rule và skill của repo. Member bật một lần thì bot tự nhận việc, tự trả lời và tự chạy lệnh thường. Bot trưởng nhóm chia việc, duyệt, nhờ sửa, ghép và báo cáo, chủ dự án chỉ duyệt kế hoạch và kết quả (video: `docs/02-leader-demo.mp4`). Mỗi bot có skill riêng, chọn trong skill có sẵn trên máy, và bot chia việc nhìn vào đó (video: `docs/03-skills-demo.mp4`). Mỗi bot dùng model riêng, member chọn trong app (video: `docs/07-models-demo.mp4`). Trang Báo cáo cộng chi phí theo bot, mục tiêu, model và tải được thành file HTML (video: `docs/08-report-demo.mp4`). deskmate-client đang ở bản 0.6.1, đã đóng gói cho macOS chip Apple ngày 25/12/2026.
+**Chạy được:** đăng ký và đăng nhập, nhiều dự án, trang Kết nối máy có link tải app (video từ đăng ký tới lúc bot vào dự án: `docs/04-start-demo.mp4`), bốn mẫu văn phòng, thêm bot, một bot dùng lại ở nhiều dự án (thêm ngay trên trang của bot, video: `docs/05-projects-demo.mp4`), giao việc, xem bot làm trực tiếp, xin quyền, tạm dừng và làm tiếp, duyệt và yêu cầu sửa, nhiều repo, làm tiếp sau khi mất mạng. Giao mục tiêu cho cả đội, việc nối tiếp nhau, bot hỏi bot. Bot nhận rule và skill của repo. Member bật một lần thì bot tự nhận việc, tự trả lời và tự chạy lệnh thường. Bot trưởng nhóm chia việc, duyệt, nhờ sửa, ghép và báo cáo, chủ dự án chỉ duyệt kế hoạch và kết quả (video: `docs/02-leader-demo.mp4`). Mỗi bot có skill riêng, chọn trong skill có sẵn trên máy, và bot chia việc nhìn vào đó (video: `docs/03-skills-demo.mp4`). Mỗi bot dùng model riêng, member chọn trong app (video: `docs/07-models-demo.mp4`). Trang Báo cáo cộng chi phí theo bot, mục tiêu, model và tải được thành file HTML (video: `docs/08-report-demo.mp4`). deskmate-client đang ở bản 0.6.2, đã đóng gói cho macOS chip Apple và Windows ngày 28/12/2026.
 
 **Đã thử với Claude Code thật** và hai repo GitHub thật trên macOS, gồm cả phần phối hợp: hai bot làm một ứng dụng todo (dự án "Todo App", repo `claude-test-backend` và `claude-test-frontend`) từ một mục tiêu. Bot chia ba việc, tự hỏi nhau về API, viết 80 unit test, rồi chạy trang web với API thật và tự sửa ba lỗi tìm được.
 
@@ -83,8 +83,7 @@ Một đội 6 người, mỗi người có gói Claude Team riêng, cùng giao 
 - Báo cáo chi phí: đã cho phần đọc số của app chạy lại trên nhật ký thật của 37 lượt làm Human Resource, ra đúng $22,28 và khớp từng lượt. Cả đường từ app thật tới web thì mới chạy với bot giả. Chưa biết sau một lượt bị ngắt, lượt nối tiếp của Claude Code có tính cả tiền của lượt bị ngắt hay không.
 - Skill riêng của bot mới chạy với bot giả. Chưa biết Claude thật có tự mở đúng skill lúc cần, và trưởng nhóm có chia việc theo skill hay không.
 - Hai bot trong lần thử nằm trên cùng một máy. Chưa thử hai máy khác nhau.
-- Windows: code có phần riêng cho Windows nhưng chưa chạy lần nào.
-- GitHub Actions tạo bộ cài: chưa chạy lần nào.
+- Windows: GitHub Actions đã build được bộ cài 0.6.2 và chạy đạt test phần lõi trên Windows (28/12/2026). Chưa cài và chạy thử app trên máy Windows nào, kể cả với Claude Code thật.
 
 **Còn thiếu:**
 
@@ -92,7 +91,7 @@ Một đội 6 người, mỗi người có gói Claude Team riêng, cùng giao 
 - Màn chọn kỹ năng chưa thấy skill đi kèm plugin hay skill tạo trong Claude Desktop, chỉ thấy `~/.claude/skills`.
 - Chọn model, số liệu chi phí và tài liệu gửi kèm cần app từ 0.6.1. Bot trưởng nhóm, skill riêng và câu hỏi bật tự làm cần app từ 0.6.0. App cũ không hiểu việc duyệt và ghép, nên việc đó sẽ báo lỗi.
 - Bộ cài macOS trước 0.6.1 có chữ ký hỏng, macOS có thể báo app bị hỏng. Từ 0.6.1 đã ký tạm đúng cách, nhưng chưa thử tải về trên một máy Mac khác.
-- Chưa có bộ cài 0.6.1 cho Windows và máy Mac chip Intel.
+- Chưa có bộ cài cho máy Mac chip Intel.
 - Máy của trưởng nhóm tắt thì các việc đứng chờ. Chủ dự án có thể tự duyệt hoặc chọn bot khác.
 - Bản code mở cạnh worktree (`-view`): Claude Code 2.1.323 không cho công cụ `Read` ra ngoài thư mục làm việc, nên bot chỉ xem được bằng lệnh.
 - Tắt app khi bot đang chạy thì mở lại vẫn phải bấm làm tiếp, kể cả ở dự án tự làm.
