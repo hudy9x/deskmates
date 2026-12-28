@@ -27,6 +27,7 @@ Một đội 6 người, mỗi người có gói Claude Team riêng, cùng giao 
 | Icon kính chỉ ở các màn đầu tiên và màn trống, từ 40px trở lên. Màn đã có hình 3D thì không thêm | Mỗi màn một hình là đủ nhận ra. Nhỏ hơn thì chi tiết mất, nên nút và hàng vẫn dùng icon nét |
 | Mô tả và quy trình đặt ở dự án trên web | Mọi bot trong dự án đọc cùng một nội dung. Đây là phần thay cho `PROJECT_INSTRUCTION.md` |
 | Việc của bot mở trong cửa sổ kéo và đổi cỡ được | Theo dõi nhiều bot cùng lúc mà vẫn thấy văn phòng |
+| Tên sản phẩm là Deskmates, nhưng mã định danh app vẫn là `app.virtual-office.desktop-client` | Tên cũ là Virtual Office. App tìm dữ liệu và mã kết nối theo mã định danh, đổi đi thì mọi máy phải kết nối lại |
 | Nút Đăng xuất chỉ ở trang danh sách dự án, không có trong từng dự án | Chủ dự án yêu cầu, để trang văn phòng gọn |
 | Bot chia việc chỉ đề xuất, chủ dự án duyệt thì việc mới được tạo, kể cả khi có trưởng nhóm | Kế hoạch sai thì sửa một chỗ, không phải dọn nhiều việc |
 | Trưởng nhóm là vai trò gán cho một bot có sẵn, không bắt buộc | Dùng gói và máy của member như mọi bot, không cần thêm máy hay tài khoản. Dự án nhỏ thì chủ dự án vẫn tự duyệt |

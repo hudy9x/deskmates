@@ -1,6 +1,6 @@
 # Kiến trúc
 
-Virtual Office là văn phòng 3D để một đội giao việc cho bot. Việc được giao và duyệt trên web. Bot là Claude Code chạy trên máy của từng member, bằng gói Claude của chính người đó.
+Deskmates là văn phòng 3D để một đội giao việc cho bot. Việc được giao và duyệt trên web. Bot là Claude Code chạy trên máy của từng member, bằng gói Claude của chính người đó.
 
 ## Ba phần
 

@@ -128,7 +128,7 @@ Kịch bản đi từ server trống, như `start.mjs`, thì truyền `fresh: tr
 
 **Quay một dự án thật, kéo dài nhiều giờ** thì dùng `e2e/video/live`. Tốn lượt Claude thật, hỏi trước khi chạy.
 
-- `stage.mjs <thư mục>` mở phòng quay: server riêng, một máy member dùng Claude thật, repo GitHub thật. Dữ liệu nằm trong thư mục đó nên tắt đi mở lại vẫn còn. Đặt thư mục ở ngoài repo này, nếu không bot sẽ đọc nhầm `CLAUDE.md` của Virtual Office.
+- `stage.mjs <thư mục>` mở phòng quay: server riêng, một máy member dùng Claude thật, repo GitHub thật. Dữ liệu nằm trong thư mục đó nên tắt đi mở lại vẫn còn. Đặt thư mục ở ngoài repo này, nếu không bot sẽ đọc nhầm `CLAUDE.md` của Deskmates.
 - `do.mjs '<lệnh>'` điều khiển: bấm, ghi phụ đề, chờ bot. `rec.set('live')` quay liền mạch, `rec.set('fast', 12)` ép cả đoạn chờ bot còn 12 giây.
 - `costs.mjs <thư mục>` tính chi phí theo từng phần, từng bot. `cut.mjs <thư mục> <tên>.mp4` dựng video vào `docs/`, tự thêm số thứ tự.
 

@@ -14,7 +14,7 @@ packages/
   ui/               Nút, hàng, nhật ký, khung xem code, màu sắc, icon
   office3d/         Văn phòng, đồ đạc và nhân vật 3D, viết bằng three.js thuần
 e2e/                Thử trọn một việc với Claude giả, lệnh xem thử, và quay video demo (video/)
-docs/               Tài liệu. user-guide.html được tạo từ docs/src
+docs/               Tài liệu. user-guide.html được tạo từ docs/src. images/ là ảnh của README, mỗi ảnh có bản sáng và tối
 design/             Bản preview v1, v2, v3 và trang kiến trúc, chỉ để tham khảo. Riêng glass-icons là nơi tạo icon kính
 ```
 

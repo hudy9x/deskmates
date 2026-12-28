@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compose } from '../studio.mjs';
 
-const [dir, out] = process.argv.slice(2), S = JSON.parse(readFileSync(join(dir, 'stage.json'), 'utf8')), card = S.cards ?? { intro: ['Virtual Office', ''], outro: ['Hết', ''] };
+const [dir, out] = process.argv.slice(2), S = JSON.parse(readFileSync(join(dir, 'stage.json'), 'utf8')), card = S.cards ?? { intro: ['Deskmates', ''], outro: ['Hết', ''] };
 let at = 0; const spans = S.spans.filter(x => x.to > x.from).map(x => { const len = x.mode === 'fast' ? Math.min(x.len ?? 8, x.to - x.from) : x.to - x.from, y = { ...x, at, k: len / (x.to - x.from) }; at += len; return y; });
 /** Giờ thật sang giờ trong video. Rơi vào chỗ không quay thì dời tới đoạn kế tiếp. */
 const to = t => { for (const s of spans) { if (t < s.from) return s.at; if (t <= s.to) return s.at + (t - s.from) * s.k; } return at; }, inside = t => spans.some(s => t >= s.from - .3 && t <= s.to + .1);

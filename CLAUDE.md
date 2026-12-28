@@ -1,4 +1,4 @@
-# Virtual Office
+# Deskmates
 
 Văn phòng 3D để một đội 6 người giao việc cho bot. Web giao và duyệt việc. Bot là Claude Code chạy trên máy từng member, bằng gói Claude của chính họ, qua app Desktop Client. Ưu tiên hiện tại: **đơn giản**.
 

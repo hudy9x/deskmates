@@ -3,7 +3,7 @@ import { studio } from './studio.mjs';
 
 const { web, app, w, member, cap, until, nap: rest, start, finish } = await studio({
   out: 'start-demo.mp4', fresh: true, people: [{ key: 'minh', name: 'Minh', bot: { name: 'Bot Minh', role: 'Backend' } }],
-  intro: ['Bắt đầu với Virtual Office', 'Từ đăng ký tới lúc bot vào dự án.\nQuay trên hệ thống thật, server trống'], outro: ['Bot đã sẵn sàng', 'Thêm repo trong Cài đặt dự án, rồi giao việc\nMỗi member chỉ kết nối một lần trên máy của mình'],
+  intro: ['Bắt đầu với Deskmates', 'Từ đăng ký tới lúc bot vào dự án.\nQuay trên hệ thống thật, server trống'], outro: ['Bot đã sẵn sàng', 'Thêm repo trong Cài đặt dự án, rồi giao việc\nMỗi member chỉ kết nối một lần trên máy của mình'],
 });
 const field = n => `css:.fs label:nth-of-type(${n}) input`, minh = app.minh;
 await start();
