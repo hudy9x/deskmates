@@ -2,6 +2,7 @@ import { type Bot, type BotInput, parseInline, parseMd, parseRepo, type Span, ty
 import { Fragment, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Icon, type IconName } from './icons.tsx';
 
+export { Glass, type GlassName } from './glass.tsx';
 export { Icon, type IconName } from './icons.tsx';
 
 /* ---------- sáng / tối theo máy ---------- */

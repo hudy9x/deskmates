@@ -1,5 +1,6 @@
-// Vẽ thử bộ icon kính. Chạy: node design/glass-icons/make.mjs, rồi mở preview.html.
-import { readFileSync, writeFileSync } from 'node:fs';
+// Vẽ bộ icon kính. Chạy: node design/glass-icons/make.mjs, rồi mở preview.html.
+// Kiểu đã chọn (USED) được chép vào packages/ui/src/glass, app dùng bản ở đó.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const here = new URL('./', import.meta.url);
 
 /* ---------- hình cơ bản ---------- */
@@ -46,6 +47,10 @@ const svg = (id, { hue, back, glass, top }) => {
 <g fill="#fff" filter="url(#lift)">${top}</g></svg>\n`;
 };
 for (const [id, icon] of Object.entries(ICONS)) writeFileSync(new URL(`${id}.svg`, here), svg(id, icon));
+
+const USED = { register: 'register-a', login: 'login-a', bot: 'bot-b', project: 'name-a', office: 'office-b' }, out = new URL('../../packages/ui/src/glass/', here);
+mkdirSync(out, { recursive: true });
+for (const [name, id] of Object.entries(USED)) writeFileSync(new URL(`${name}.svg`, out), svg(id, ICONS[id]));
 
 /* ---------- trang xem thử ---------- */
 const SETS = [['register', 'Đăng ký', 'Người và dấu cộng', 'Thẻ thành viên'], ['login', 'Đăng nhập', 'Ổ khóa', 'Cửa vào'], ['bot', 'Tạo bot', 'Đầu robot', 'Bot đá cuội của app'], ['name', 'Đặt tên dự án', 'Thư mục và bút', 'Nhãn tên'], ['office', 'Chọn văn phòng mẫu', 'Tòa nhà', 'Căn phòng nhìn chéo']];

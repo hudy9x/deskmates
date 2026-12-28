@@ -89,3 +89,6 @@ select{font:inherit;color:inherit;appearance:none;cursor:pointer}select,select.i
 .md .tb{overflow-x:auto}.md table{border-collapse:collapse;font-size:14px}.md th,.md td{padding:7px 14px 7px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.md th{font-weight:600;color:var(--muted)}
 /* lời bot nói với bot */
 .mt{align-self:stretch;flex:none;padding:12px 16px;border-radius:18px;background:var(--well)}.mt>b{display:block;margin-bottom:4px;font-size:13px;font-weight:600;color:var(--muted)}
+/* icon kính: hình có chừa lề nên kéo sát mép chữ. Màn thấp thì nhường chỗ cho ô nhập */
+.gls{display:block;flex:none;user-select:none;-webkit-user-select:none}.card>.gls{margin:-6px 0 8px -7px}.none .gls{margin-bottom:12px}.np>.gls{margin-bottom:14px}.bd .row .gls{background:none;border-radius:0}
+@media(max-height:720px){.card>.gls{display:none}}

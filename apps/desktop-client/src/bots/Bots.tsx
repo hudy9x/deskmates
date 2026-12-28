@@ -1,5 +1,5 @@
 import { type Bot, STATUS } from '@vo/shared';
-import { attempt, BotFace, Dot, Icon, Txt } from '@vo/ui';
+import { attempt, BotFace, Dot, Glass, Icon, Txt } from '@vo/ui';
 import { call } from '../bridge.ts';
 import { Back, Main, Win } from '../frame.tsx';
 import { current, go, leads, projectOf, useView, type View } from '../store.ts';
@@ -25,7 +25,7 @@ export function Bots() {
     <div className="ls scroll">{v.bots.map(b => { const [tone, t] = say(v, b), cur = current(v, b.id); return <div className="row" key={b.id}>
       <button type="button" onClick={() => cur ? go({ at: 'task', id: cur.id }) : go({ at: 'bot', id: b.id })}><BotFace bot={b} size={52} /><span><b>{b.name}</b><Dot tone={tone === 'pri' ? 'ok' : tone} />{t}</span></button>
       <button className="ib" type="button" aria-label={`Sửa ${b.name}`} onClick={() => go({ at: 'bot', id: b.id })}><Icon name="pen" /></button></div>; })}
-      <button className="row add" type="button" onClick={() => go({ at: 'bot' })}><u><Icon name="plus" /></u><span><b>Thêm bot</b></span></button></div>
+      <button className="row add" type="button" onClick={() => go({ at: 'bot' })}><u><Glass name="bot" size={42} /></u><span><b>Thêm bot</b></span><Icon name="plus" /></button></div>
   </Main>;
 }
 

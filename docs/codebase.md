@@ -15,7 +15,7 @@ packages/
   office3d/         Văn phòng, đồ đạc và nhân vật 3D, viết bằng three.js thuần
 e2e/                Thử trọn một việc với Claude giả, lệnh xem thử, và quay video demo (video/)
 docs/               Tài liệu. user-guide.html được tạo từ docs/src
-design/             Bản preview v1, v2, v3 và trang kiến trúc. Chỉ để tham khảo
+design/             Bản preview v1, v2, v3 và trang kiến trúc, chỉ để tham khảo. Riêng glass-icons là nơi tạo icon kính
 ```
 
 ### Server: `apps/server/src`
@@ -112,6 +112,7 @@ Phần lõi ở `src-tauri/src/`:
 | Thêm đồ đạc 3D | `ASSETS` trong `packages/office3d/src/models.js`: `size`, `slots` (chỗ bot đứng), `make()` |
 | Thêm hình bot | `SHAPES` trong shared và `makeAgent` trong `models.js` |
 | Đổi màu, kiểu nút | `packages/ui/src/style.css`, biến ở đầu file cho cả nền sáng và tối |
+| Đổi icon kính ở các màn đầu tiên | `design/glass-icons/make.mjs`: hình ở `ICONS`, kiểu đang dùng ở `USED`. Chạy `node design/glass-icons/make.mjs` thì nó ghi vào `packages/ui/src/glass`, đừng sửa thẳng file SVG. Trong code dùng `<Glass name="login" />` |
 | Đổi nội dung hướng dẫn | `docs/src/make.mjs`, không sửa thẳng `user-guide.html` |
 
 ### Đổi bảng dữ liệu

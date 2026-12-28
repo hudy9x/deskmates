@@ -1,5 +1,5 @@
 import { inner, isOpen, repoKey, repoPath, type Status, STATUS, type Task } from '@vo/shared';
-import { attempt, BotFace, Cta, Icon, Txt } from '@vo/ui';
+import { attempt, BotFace, Cta, Glass, Icon, Txt } from '@vo/ui';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { api } from '../api.ts';
@@ -32,7 +32,7 @@ export function useRepo() {
 export function NewTask() {
   const s = useData(), go = useGo(), [q] = useSearchParams(), chief = leaderOf(s), [bot, pick] = useState(q.get('bot') ?? (chief ? ALL : s.bots[0]?.id ?? '')), [title, setT] = useState(''), [body, setB] = useState(''), [after, setAfter] = useState(''), [lead, setLead] = useState(planner(s)?.id ?? ''), [repo, repos, setRepo] = useRepo();
   const team = (bot === ALL || bot === chief?.id) && s.bots.length > 1, b = team ? chief ?? s.bots.find(x => x.id === lead) ?? s.bots[0] : workers(s).find(x => x.id === bot) ?? workers(s)[0], todo = !repos.length, prior = s.tasks.filter(t => t.kind === 'work' && isOpen(t.status));
-  if (todo || !b) return <Page cls="mid"><div className="none"><h2>Chưa giao việc được</h2><p className="lead">{todo ? 'Bot cần một repo để làm việc.' : s.others.length ? 'Thêm một bot vào dự án rồi giao việc.' : 'Dự án chưa có bot nào.'}</p><Cta onClick={() => go(todo ? '/settings?tab=repo' : '/team')}>{todo ? 'Thêm repo' : 'Xem đội'}</Cta></div></Page>;
+  if (todo || !b) return <Page cls="mid"><div className="none">{!todo && <Glass name="bot" size={88} />}<h2>Chưa giao việc được</h2><p className="lead">{todo ? 'Bot cần một repo để làm việc.' : s.others.length ? 'Thêm một bot vào dự án rồi giao việc.' : 'Dự án chưa có bot nào.'}</p><Cta onClick={() => go(todo ? '/settings?tab=repo' : '/team')}>{todo ? 'Thêm repo' : 'Xem đội'}</Cta></div></Page>;
   const send = () => attempt(async () => { const { id } = await api<{ id: string }>('POST', '/tasks', { projectId: s.project.id, title, body, botId: b.id, repo, kind: team ? 'plan' : 'work', after: !team && after ? [after] : [] }); await arrive(x => x.tasks.some(t => t.id === id)); go(`/tasks/${id}`, { replace: true }); });
   return <Page cls="mid"><Card onSubmit={send}><h2>{team ? 'Giao mục tiêu cho cả đội' : `Giao việc cho ${b.name}`}</h2>{team && <p className="lead">{chief ? `${chief.name} chia việc. Bạn duyệt kế hoạch một lần, rồi ${chief.name} lo tới khi có kết quả.` : 'Một bot chia mục tiêu thành từng việc. Bạn duyệt rồi đội mới bắt đầu.'}</p>}<BotPick value={team ? ALL : b.id} onChange={pick} all />
     <div className="fs g"><label>{team ? 'Mục tiêu' : 'Tên việc'}<input className="inp" value={title} onChange={e => setT(e.target.value)} maxLength={120} placeholder={team ? 'Khách đăng nhập được bằng email' : 'Làm trang đăng nhập'} autoComplete="off" autoFocus /></label>

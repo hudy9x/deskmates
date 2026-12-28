@@ -122,7 +122,7 @@ Xong mỗi chức năng thì quay một video vào `docs/`. Video chỉ nằm tr
 node e2e/video/leader.mjs
 ```
 
-Cần Google Chrome, `ffmpeg`, `pnpm build` và bridge đã build. Video mới thì viết một kịch bản cạnh `leader.mjs`, `skills.mjs`, `models.mjs`, `report.mjs`, `projects.mjs` và `cli.mjs`: phụ đề (`cap`), bấm gì (`web.click`, `app.<member>.click`), bot giả làm gì (`plays`). Phần quay và ghép nằm ở `studio.mjs`.
+Cần Google Chrome, `ffmpeg`, `pnpm build` và bridge đã build. Video mới thì viết một kịch bản cạnh `leader.mjs`, `skills.mjs`, `models.mjs`, `report.mjs`, `projects.mjs`, `cli.mjs` và `icons.mjs`: phụ đề (`cap`), bấm gì (`web.click`, `app.<member>.click`), bot giả làm gì (`plays`). Phần quay và ghép nằm ở `studio.mjs`.
 
 Kịch bản đi từ server trống, như `start.mjs`, thì truyền `fresh: true`: kịch bản tự đăng ký, tạo dự án và kết nối app. Ngoài `click` và `type` còn có `key`, `paste`, `scroll`.
 

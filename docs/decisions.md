@@ -24,6 +24,7 @@ Một đội 6 người, mỗi người có gói Claude Team riêng, cùng giao 
 | Mỗi việc một worktree và một nhánh | Không đụng vào code member đang viết dở |
 | Một mã đội chung, không có lời mời cho từng người | Client chỉ cần đăng ký với server, rồi trên web chọn bot thêm vào dự án |
 | Mỗi dự án một văn phòng, tạo qua hai bước: tên, rồi văn phòng | Mỗi màn một việc, đi hết bằng phím Enter |
+| Icon kính chỉ ở các màn đầu tiên và màn trống, từ 40px trở lên. Màn đã có hình 3D thì không thêm | Mỗi màn một hình là đủ nhận ra. Nhỏ hơn thì chi tiết mất, nên nút và hàng vẫn dùng icon nét |
 | Mô tả và quy trình đặt ở dự án trên web | Mọi bot trong dự án đọc cùng một nội dung. Đây là phần thay cho `PROJECT_INSTRUCTION.md` |
 | Việc của bot mở trong cửa sổ kéo và đổi cỡ được | Theo dõi nhiều bot cùng lúc mà vẫn thấy văn phòng |
 | Nút Đăng xuất chỉ ở trang danh sách dự án, không có trong từng dự án | Chủ dự án yêu cầu, để trang văn phòng gọn |
